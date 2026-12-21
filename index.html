@@ -72,7 +72,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 #q{font-weight:500;font-size:clamp(36px,11vw,56px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #q.long{font-size:clamp(19px,5.4vw,24px);line-height:1.35;max-width:24ch;letter-spacing:-.01em}
 #note{color:var(--mute);font-size:15px;margin-top:8px;min-height:1.5em}
-#inp{margin-top:16px;min-width:130px;max-width:90%;border:2px solid var(--cb);background:var(--bg);border-radius:14px;padding:6px 18px;font-weight:500;font-size:34px;line-height:1.4;min-height:62px;overflow:hidden;font-variant-numeric:tabular-nums;transition:border-color .15s,background-color .15s}
+#inp{margin-top:8px;min-width:130px;max-width:90%;border:2px solid var(--cb);background:var(--bg);border-radius:14px;padding:6px 18px;font-weight:500;font-size:34px;line-height:1.4;min-height:62px;overflow:hidden;font-variant-numeric:tabular-nums;transition:border-color .15s,background-color .15s}
 #inp:empty::after{content:"";display:inline-block;width:2px;height:36px;background:var(--navy);vertical-align:middle;animation:bl 1s steps(1) infinite}
 #inp.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}#inp.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad);text-decoration:line-through}
 @keyframes bl{50%{opacity:0}}
@@ -84,6 +84,25 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .pad button:active{background:var(--cb2)}
 .units{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pad .units button{height:46px;background:var(--cb2);border-color:var(--cb);color:var(--navy);font-weight:600;font-size:20px}
+.qa{overflow-y:auto;min-height:96px!important;justify-content:flex-end!important}.qa.top{justify-content:flex-start!important;padding-top:14px}
+.ans{display:flex;flex-direction:column;align-items:center;padding:0 20px 6px}
+.pr b{white-space:normal!important;text-align:right;max-width:58%}
+#q.xl{font-size:clamp(16px,4.4vw,18px);line-height:1.5;max-width:40ch;text-align:left;letter-spacing:0;font-weight:400}
+#plist,.plist{width:100%;max-width:440px;margin-top:10px}
+.pr{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 2px;font-size:15px;text-align:left}
+.pr b{white-space:nowrap;font-weight:600}.pr.ok b,.pr.close b{color:var(--ok)}.pr.bad b,.pr.skip b{color:var(--bad)}
+.pr small{display:block;color:var(--mute);font-size:13px}
+#last{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}#last b{font-weight:600}#last.ok b,#last.close b{color:var(--ok)}#last.bad b,#last.skip b{color:var(--bad)}
+#plabel{font-weight:600;font-size:15px;color:var(--navy);margin-top:8px;max-width:440px;text-align:center}#plabel.warn{color:var(--bad)}
+#inp small{font-size:16px;color:var(--navy);font-weight:500}
+.tun{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pad .tun button{flex:1 1 auto;height:40px;font-size:14px;font-weight:500;padding:0 8px;color:var(--ink)}
+.pad .tun button[aria-pressed=true]{background:var(--cb);border-color:var(--navy);color:var(--ink)}
+.mc{display:grid;gap:8px;padding:10px 10px 16px;background:var(--soft);border-top:1px solid var(--line)}
+.mc button{min-height:54px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:left;padding:10px 14px;font-size:16px;display:flex;gap:12px;align-items:center}
+.mc button i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--cb2);color:var(--navy);font-weight:600;font-size:14px;display:grid;place-items:center}
+@media(hover:hover){.mc button:hover{border-color:var(--cb)}}
+.chk{background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px}.chk b{color:var(--navy)}
 .mdesc{color:var(--mute);font-size:14px;margin:8px 0 0}
 .pad .w2{grid-column:span 2}.pad .fn{font-size:16px;font-weight:500;color:var(--mute)}
 .pad .sub{background:var(--cb);border-color:var(--cb);color:var(--ink);font-weight:600}
@@ -152,19 +171,22 @@ summary span{color:var(--mute);font-weight:400}
     <button class="ib" id="skip" aria-label="Skip and show method">»</button>
   </div>
   <div class="bar"><i id="barf" style="width:0"></i></div>
-  <div class="qa">
+  <div class="qa" id="qa">
     <div id="q"></div>
     <div id="note"></div>
-    <div id="inp"></div>
+    <div id="plist"></div>
   </div>
+  <div class="ans"><div id="last" hidden></div><div id="plabel" hidden></div><div id="inp"></div></div>
   <div class="tally"><span class="g" id="tg">✓ 0</span><span class="r" id="tr">✗ 0</span></div>
   <div class="pad" id="pad">
+    <div class="tun" id="tun" hidden></div>
     <div class="units" id="units"><button data-k="K">K</button><button data-k="M">M</button><button data-k="B">B</button><button data-k="T">T</button></div>
     <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="C" class="fn" aria-label="Clear">Clear</button>
     <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="BS" class="fn" aria-label="Backspace">⌫</button>
     <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-" class="fn" aria-label="Plus or minus">±</button>
     <button data-k="0" class="w2">0</button><button data-k=".">.</button><button data-k="E" class="sub fn" aria-label="Submit">Enter</button>
   </div>
+  <div class="mc" id="mc" hidden></div>
   <div id="rev" hidden></div>
 </main>
 
@@ -205,6 +227,12 @@ const ul=(e1,op,e2,e3)=>`Units: ${UW[e1]} ${op} ${UW[e2]} = ${UW[e3]}`;
 const ZC=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800];
 const ZP=[2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,200,250,300,400,500];
 const ZS=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,100,200,250,500];
+const sig=v=>{v=Math.abs(R(v,6));if(!v)return 0;return String(v).replace('.','').replace(/^0+/,'').replace(/0+$/,'').length};
+const M$=(v,c='$')=>(v<0?'−':'')+c+(sig(v)>3?f(Math.abs(v)):sh(Math.abs(v)));
+const D2=(v,c='$')=>(v<0?'−':'')+c+(Number.isInteger(R(Math.abs(v),6))?f(Math.abs(v)):Math.abs(v).toFixed(2));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const MC=(label,right,wrongs)=>{const ch=shuf([right,...wrongs]);return{label,choices:ch,correct:ch.indexOf(right),show:right}};
+const div100=d=>`÷ ${d}% = × ${f(100/d,2)}`;
 const G={
 round(){
   const dec=Math.random()<.5;let a=ri(12,98);if(a%10==0)a++;
@@ -352,12 +380,237 @@ zp(){
   s.push(`Check in full: ${f(V)}`);
   return{q:`${p}% of ${X}`,ans:V,tol:V*1e-9,units:1,show:V>=1000?`${nv(V)} (${f(V)})`:f(V),steps:s,
     alt:'If the result drops below 1 of a unit, step down: 0.4M = 400K.'};
-}};
+},
+bigdiv(){
+  let r,re,d,de,tn,te,n,e,q,ok=false;
+  for(let t=0;t<3000&&!ok;t++){
+    r=pick([2,3,4,5,6,8,12,15,20,25,30,40,50,60,75,80,120,150,200,250,300,400,500,600,800]);re=pick([0,3,3,6]);
+    d=pick([2,3,4,5,6,8,12,15,20,25,30,40,50,60,80,200,300,400,500]);de=pick([0,3,3,6]);
+    [tn,te]=norm(r*10**re*d*10**de,0);
+    if(!(tn<d&&te>de&&te<=9&&sig(tn)<=3))continue;
+    n=tn;e=te;while(n<d){n=R(n*1000);e-=3}
+    q=R(n/d,6);if(e-de<0||!Number.isInteger(q))continue;
+    ok=R(q*10**(e-de))===R(r*10**re)}
+  const V=r*10**re,[an,ae]=norm(V,0),A=nm(an,ae),k=Math.min(tz(n),tz(d)),dn=(te-e)/3;
+  return{q:`${nm(tn,te)} ÷ ${nm(d,de)}`,parts:[{label:'',ans:V,units:1,show:A+(V>=1e4?` (${f(V)})`:'')}],steps:[
+    `Move the top down ${dn>1?'two labels':'a label'} (${f(tn)} is smaller than ${f(d)}): ${nm(tn,te)} → ${nm(n,e)}`,
+    `Cross off matching zeros: ${f(n)} ÷ ${f(d)}`+(k?` → ${f(n/10**k)} ÷ ${f(d/10**k)}`:'')+` = ${f(q)}`,
+    `Set the label: ${UN[e]} ÷ ${de?UN[de]:'plain'} = ${e-de?UN[e-de]:'plain number'} → ${A}`],
+    check:`${A} × ${nm(d,de)} = ${nm(tn,te)} ✓`,
+    alt:'Label table: B ÷ K = M, B ÷ M = K, M ÷ K = K, same ÷ same = plain number.'};
+},
+perx(){
+  const C=pick([['errors','attempts'],['defects','units shipped'],['complaints','orders'],['claims','policies'],['returns','orders'],['no-shows','bookings']]);
+  if(Math.random()<.3){
+    const X=pick([100,1000,1000,10000,100000]),k=pick([2,3,4,5,8,12,15,20,25,40,75]),pl=Math.log10(X),P=R(k/X*100,6),x=pl-2;
+    const s=X==100?[`Per 100 is already a %: ${k} per 100 = ${f(P)}%`]:[
+      `Per 100 = %. Per ${f(X)} has ${x} extra zero${x>1?'s':''}, so move the decimal ${x} more place${x>1?'s':''} left: ${k} → ${f(P,4)}%`,
+      `Same thing as a decimal: per ${f(X)} moves it ${pl} places → ${f(k/X,6)}, then × 100 → ${f(P,4)}%`];
+    return{q:`${k} ${C[0]} per ${f(X)} ${C[1]}. Express it as a %.`,long:1,note:'Answer in %',parts:[{label:'',ans:P,show:f(P,4)+'%'}],steps:s,check:`${f(P,4)}% of ${f(X)} = ${k} ✓`};
+  }
+  let X,k,T,per,A;
+  do{X=pick([100,1000,1000,10000,100000]);k=pick([2,3,4,5,6,8,12,15,20,25,30,40,50,75]);T=R(pick([1,1.2,1.5,2,2.4,3,4,5,6,8])*10**pick([6,6,7]));per=T/X;A=per*k}
+  while(!Number.isInteger(per)||sig(A)>3||per<10);
+  const z=Math.log10(X),P=f(k/X*100,4);
+  return{q:`${k} ${C[0]} per ${f(X)} ${C[1]}, on ${sh(T)} ${C[1]} a year. How many ${C[0]} a year?`,long:1,parts:[{label:'',ans:A,units:1,show:f(A)+(A>=1e4?` (${sh(A)})`:'')}],
+    steps:[`Divide the total by ${f(X)} first (cross off ${z} zeros): ${sh(T)} ÷ ${f(X)} = ${f(per)}`,`Multiply by the rate: ${f(per)} × ${k} = ${f(A)}`],
+    check:`${k} per ${f(X)} is ${P}%, and ${P}% of ${sh(T)} = ${sh(A)} ✓`};
+},
+timeconv(){
+  const r0=Math.random();
+  if(r0<.45){
+    const TU=['per day','per week','per month','per quarter','per year'];
+    const[fr,to,m]=pick([['per month','per year',12],['per month','per year',12],['per quarter','per year',4],['per week','per year',52],['per day','per year',365],
+      ['per year','per month',1/12],['per year','per quarter',1/4],['per month','per quarter',3],['per quarter','per month',1/3]]);
+    const th=pick(['$','m','units']);
+    let a;
+    if(m===365)a=pick([20,40,50,120,200,300,400]);
+    else if(m===52)a=pick([200,500,1000,1500,3000]);
+    else if(m>1)a=th==='$'?pick([450,800,1200,1500,2500,3000,4000,25000]):pick([7,15,40,250,600,1500]);
+    else a=R(pick([2,3,4,5,6,8,10,15,25,30,40])*10**pick([0,3])/m);
+    const ans=R(a*m),F=v=>th==='$'?'$'+f(v):f(v)+(th==='m'?' m':' units');
+    const s=[`Restate: ${F(a)} ${fr}; the answer is ${to}`];
+    if(fr.includes('quarter')||to.includes('quarter'))s.push('Flag: a quarter = 3 months, so a year = 4 quarters');
+    if(m===12)s.push(`A year has 12 months: × 12 = × 10 + × 2 = ${f(a*10)} + ${f(a*2)} = ${F(ans)} ${to}`);
+    else if(m===52)s.push(`A year has 52 weeks: × 52 = × 50 + × 2 = ${f(a*50)} + ${f(a*2)} = ${F(ans)} ${to}`);
+    else if(m===365)s.push(`A year has 365 days: ${f(a)} × 365 = ${f(a)} × 300 + ${f(a)} × 65 = ${f(a*300)} + ${f(a*65)} = ${F(ans)} ${to}`);
+    else if(m===4)s.push(`4 quarters a year: × 4 = ${F(ans)} ${to}`);
+    else if(m===3)s.push(`3 months a quarter: × 3 = ${F(ans)} ${to}`);
+    else if(m===1/12)s.push(`12 months a year: ÷ 12 = ÷ 4, then ÷ 3: ${f(a/4)} → ${F(ans)} ${to}`);
+    else if(m===1/4)s.push(`4 quarters a year: ÷ 4 = halve twice: ${f(a/2)} → ${F(ans)} ${to}`);
+    else s.push(`3 months a quarter: ÷ 3 = ${F(ans)} ${to}`);
+    return{q:`${F(a)} ${fr}. What is that ${to}?`,note:'Pick the unit too',parts:[{label:'',ans,units:ans>=1e4?1:0,tunits:TU,tans:to,show:`${F(ans)} ${to}`}],steps:s,
+      check:`A ${to.replace('per ','')} is ${m>1?'longer':'shorter'} than a ${fr.replace('per ','')}, so the number should be ${m>1?'bigger':'smaller'}: ${f(ans)} vs ${f(a)} ✓`};
+  }
+  if(r0<.72){
+    const r=pick([2,3,4,5,6]);let m;do{m=ri(5,36)}while((r*m)%3!==0||(m%3===0&&Math.random()<.6));
+    const D=r*m/3,Q=m/3,[ctx,u,vb]=pick([['The water level falls',' m','fallen'],['Stock in the warehouse drops','K units','dropped'],['The reservoir drops',' m','dropped']]),TU=['months','quarters','years'];
+    return{q:`${ctx} ${r}${u} per quarter. How long until it has ${vb} ${D}${u}?`,long:1,parts:[
+      {label:'In quarters',ans:Q,tunits:TU,tans:'quarters',show:f(Q,2)+' quarters'},{label:'In months',ans:m,tunits:TU,tans:'months',show:m+' months'}],
+      steps:[`Restate the rate: ${r}${u} per quarter`,`Quarters: ${D} ÷ ${r} = ${f(Q,2)} quarters`,`Flag: a quarter = 3 months, so × 3 → ${m} months`],
+      alt:`Or convert the rate first: ${r} ÷ 3 = ${f(r/3,2)}${u} per month, then ${D} ÷ ${f(r/3,2)} = ${m} months.`,
+      check:`${f(Q,2)} quarters × 3 = ${m} months, about ${f(m/12,1)} years ✓`};
+  }
+  const n=pick([1,2,3,4,5,6,10,12,15]),h=pick([8,10,12,16,20,24]),d=pick([250,300,360,365]),ph=60/n,pd=ph*h,py=pd*d;
+  const ctx=pick(['A plane lands','A truck leaves the warehouse','A car comes off the line','An order ships']),TU=['per hour','per day','per year'];
+  const yl=d===365?`${f(pd)} × 365 = ${f(pd)} × 300 + ${f(pd)} × 65 = ${f(pd*300)} + ${f(pd*65)} = ${f(py)} per year`:
+    d===360?`${f(pd)} × 360 = ${f(pd)} × 36, add a zero = ${f(py)} per year`:d===300?`${f(pd)} × 300 = ${f(pd)} × 3, add two zeros = ${f(py)} per year`:`${f(pd)} × 250 = ${f(pd)} × 1,000 ÷ 4 = ${f(py)} per year`;
+  return{q:`${ctx} every ${n} min, ${h} hours a day, ${d} days a year.`,long:1,parts:[
+    {label:'Per day',ans:pd,tunits:TU,tans:'per day',show:f(pd)+' per day'},{label:'Per year',ans:py,units:1,tunits:TU,tans:'per year',show:`${f(py)} per year (${sh(py)})`}],
+    steps:[`Per hour: 60 ÷ ${n} = ${ph} per hour`,`Per day: ${ph} × ${h} hours = ${f(pd)} per day`,`Per year: ${yl}`],
+    check:`${sh(py)} ÷ ${d} days = ${f(pd)} per day, ÷ ${h} hours = ${ph} per hour ✓`};
+},
+funnel(){
+  const ST=[
+   {v:[2e6,3e6,4e6,5e6,6e6,8e6,1e7],T:[40,50,60,80,100,120,150,200],who:'visitors',ev:'error',evs:'errors',buy:'purchases',fix:'vendor',
+    t:o=>`${sh(o.V)} visitors a year try to load the checkout page. ${o.c}% of visitors whose page loads buy, at an average ticket of ${o.C}${o.T}. The page throws ${o.k} errors per ${f(o.X)} attempts. ${o.L}% of visitors who hit an error leave; the other ${100-o.L}% refresh and buy normally. A vendor can cut errors to 1/${o.n} for ${o.C}${o.p} per prevented error.`},
+   {v:[1e6,2e6,3e6,4e6,5e6,6e6],T:[60,80,100,120,150,200,240],who:'people',ev:'crash',evs:'crashes',buy:'sign-ups',fix:'fix',
+    t:o=>`${sh(o.V)} people a year start the sign-up flow. ${o.c}% of those who get through it subscribe, at ${o.C}${o.T} a year. The flow crashes ${o.k} times per ${f(o.X)} starts. ${o.L}% of people who see a crash give up; the rest restart and sign up as normal. A fix cuts crashes to 1/${o.n} and costs ${o.C}${o.p} per prevented crash.`},
+   {v:[1e6,2e6,3e6,4e6,5e6],T:[40,50,60,80,100,120,150],who:'callers',ev:'dropped call',evs:'dropped calls',buy:'sales',fix:'software',
+    t:o=>`A call centre takes ${sh(o.V)} calls a year. ${o.c}% of callers who reach an agent buy, spending ${o.C}${o.T} on average. ${o.k} calls per ${f(o.X)} drop. ${o.L}% of dropped callers never call back; the rest call again and buy as normal. New software cuts dropped calls to 1/${o.n} at ${o.C}${o.p} per prevented drop.`},
+   {v:[2e5,4e5,5e5,8e5,1e6,1.2e6],T:[80,100,120,150,200,250],who:'patients',ev:'failure',evs:'booking failures',buy:'paid visits',fix:'upgrade',
+    t:o=>`A clinic's booking system gets ${sh(o.V)} booking attempts a year. ${o.c}% of patients who book show up and pay ${o.C}${o.T} a visit. The system fails ${o.k} times per ${f(o.X)} attempts. ${o.L}% of patients who hit a failure give up; the rest try again and book normally. An upgrade cuts failures to 1/${o.n} at ${o.C}${o.p} per prevented failure.`}];
+  const S=pick(ST);let o,E,prev,lost,saved,rev,cost,net;
+  for(let t=0;t<5000;t++){
+    o={V:pick(S.v),X:pick([1000,1000,1000,10000]),k:pick([5,10,12,15,20,25,30]),n:pick([2,3,4,5]),L:pick([10,20,25,30,40,50]),c:pick([20,25,40,50,60,75,80]),T:pick(S.T),p:pick([1,2,3,4,5,8,10]),C:pick(['$','$','$','€'])};
+    E=o.V/o.X*o.k;prev=E*(o.n-1)/o.n;lost=prev*o.L/100;saved=lost*o.c/100;rev=saved*o.T;cost=prev*o.p;net=rev-cost;
+    if(![E,prev,lost,saved].every(Number.isInteger))continue;
+    if([prev,saved,rev,cost,net].some(v=>sig(v)>3)||net===0||prev<1000)continue;
+    if(net<0&&Math.random()<.8)continue;break}
+  const C=o.C,$c=v=>M$(v,C),cap=s=>s[0].toUpperCase()+s.slice(1),per=o.L*o.c/100*o.T/100;
+  return{q:S.t(o)+' What is the added income per year?',long:1,note:'Data is in story order. One answer per step; within 2% counts.',parts:[
+    MC('Which number do you compute first?',`${cap(S.evs)} prevented per year`,[`Total revenue from all ${S.who}`,`Cost of the ${S.fix}`,`${cap(S.who)} who buy with no ${S.ev}`]),
+    {label:`${cap(S.evs)} prevented per year`,ans:prev,units:1,show:f(prev)},
+    {label:`Extra ${S.buy} per year`,ans:saved,units:1,show:f(saved)},
+    {label:'Revenue recovered per year',ans:rev,units:1,show:$c(rev)},
+    {label:`Cost of the ${S.fix} per year`,ans:cost,units:1,show:$c(cost)},
+    {label:'Added income per year',ans:net,units:1,show:$c(net)}],
+    steps:[`Write the answer as an equation: added income = revenue from avoided ${S.evs} − cost of the ${S.fix}`,
+      `Break down each term: revenue = ${S.evs} prevented × ${o.L}% who'd have left × ${o.c}% who buy × ${C}${o.T}; cost = ${S.evs} prevented × ${C}${o.p}`,
+      `${cap(S.evs)} prevented feeds both terms, so compute it first`,
+      `Per-X rate: ${sh(o.V)} ÷ ${f(o.X)} = ${f(o.V/o.X)}, × ${o.k} = ${f(E)} ${S.evs} a year`,
+      `Cut to 1/${o.n}: ${f(E)} − ${f(E/o.n)} = ${f(prev)} prevented`,
+      `${o.L}% would have left: ${f(lost)}; ${o.c}% of them buy: ${f(saved)} extra ${S.buy}`,
+      `× ${C}${o.T} = ${$c(rev)} revenue recovered`,
+      `Cost: ${f(prev)} × ${C}${o.p} = ${$c(cost)}`,
+      `Added income: ${$c(rev)} − ${$c(cost)} = ${$c(net)}`],
+    check:`Each prevented ${S.ev} is worth ${o.L}% × ${o.c}% × ${C}${o.T} = ${C}${f(per,2)} against a ${C}${o.p} cost, so a ${net>0?'positive':'negative'} result makes sense ✓`};
+},
+perp(h){
+  if(Math.random()<.25){
+    const w=ri(0,2);
+    if(w===0)return{q:'Does the one-time upfront cost go inside or outside the bracket?',long:1,parts:[MC('','Outside: subtract it after dividing',['Inside: take it off the annual cash first','Add it to the discount rate'])],
+      steps:['The bracket ÷ (rate − growth) turns a yearly cash flow into today\'s value','The upfront cost is paid once, today, so it is already in today\'s money','So it sits outside: value of the stream − upfront cost'],
+      check:'Putting it inside would treat it as a cost every year, forever.'};
+    if(w===1){const v=pick([-1,1,1])*pick([30,60,90,120,150])*1e3,y=v>0;
+      return{q:`Goal: cover living costs plus retirement. The NPV is ${y?'+':''}${M$(v)}. Does it meet the goal?`,long:1,parts:[MC('',y?'Yes: positive means it clears the bar':'No: negative means it falls short',
+        y?['No: it also has to beat the upfront cost','Can\'t tell without the growth rate']:['Yes: anything near zero is fine','Can\'t tell without the growth rate'])],
+        steps:['NPV already nets out the upfront cost and the return you require (the discount rate)',y?'Positive: it earns more than that bar':'Negative: it earns less than that bar'],check:'NPV > 0 clears the bar; NPV < 0 falls short.'}}
+    const D=pick([30,40,60,90,120,240])*1e3,r=pick([5,10,20]),an=D*r/100,mo=Math.max(50,Math.round(an/12/50)*50);
+    return{q:`In plain terms, what does a ${M$(D)} difference in NPV mean at a ${r}% rate?`,long:1,parts:[MC('',`About ${M$(an)} a year (~${M$(mo)} a month) less`,
+      [`${M$(D)} a year less`,`About ${M$(an*10)} a year less`,`About ${M$(D/r)} a month less`])],
+      steps:['A perpetuity: value = annual cash ÷ rate, so annual cash = value × rate',`${M$(D)} × ${r}% = ${M$(an)} a year`,`÷ 12 ≈ ${M$(mo)} a month`],check:`${M$(an)} ÷ ${r}% = ${M$(D)} ✓`};
+  }
+  if(!h){
+    let r,g,d,C,V;
+    do{r=pick([5,8,10,12,15,20,25,40,50]);g=Math.random()<.4?pick([2,3,5]):0;d=r-g;C=pick([45e3,6e4,12e4,5e5,2.4e6,3e7,8e8]);V=C*100/d}
+    while(![4,5,8,10,20,25,40,50].includes(d)||!Number.isInteger(V)||sig(V)>3);
+    return{q:`A business makes ${M$(C)} a year, forever${g?`, growing ${g}% a year`:''}. The discount rate is ${r}%. What is it worth today?`,long:1,
+      parts:[{label:'',ans:V,units:1,show:M$(V)}],steps:[`Perpetuity: value = annual cash ÷ (rate − growth)`,g?`Rate − growth: ${r}% − ${g}% = ${d}%`:`No growth, so divide by ${r}%`,
+      `${div100(d)}: ${M$(C)} → ${M$(V)}`],check:`${d}% of ${M$(V)} = ${M$(C)} a year ✓`};
+  }
+  let r,g,d,V,N,c1,c2,NPV,U,Rv;
+  for(let t=0;t<5000;t++){
+    [r,g]=pick([[15,5],[11,1],[12,2],[10,0],[14,4],[13,3],[25,5],[8,3]]);d=r-g;
+    V=pick([2,3,4,5,6,8,9,12,15,18,20])*1e5;N=V*d/100;c1=pick([12,18,24,30,36,48,60])*1e3;c2=pick([1,2,3,4,5,6,8,10])*1e3;
+    NPV=pick([-15,-12,-9,-6,-4,-3,3,4,6,9,12,15])*1e4;U=V-NPV;Rv=N+c1+c2;
+    if(N%1000||sig(N)>3||U<=0||sig(U)>3||sig(Rv)>3)continue;break}
+  const ctx=pick(['A franchise','A small practice','A rental property','A food truck']);
+  return{q:`${ctx} brings in ${M$(Rv)} a year. Staff cost ${M$(c1)} and supplies ${M$(c2)} a year. ${g?`Cash grows ${g}% a year`:'Cash stays flat'}; the discount rate is ${r}%. The upfront cost is ${M$(U)}. What is the NPV?`,long:1,
+    note:'One answer per step; within 2% counts.',parts:[{label:'Annual net cash',ans:N,units:1,show:M$(N)},{label:'Value of the cash stream today',ans:V,units:1,show:M$(V)},{label:'NPV',ans:NPV,units:1,show:M$(NPV)}],
+    steps:['Equation: NPV = (revenue − costs) ÷ (rate − growth) − upfront cost',`Annual net cash: ${M$(Rv)} − ${M$(c1)} − ${M$(c2)} = ${M$(N)}`,`Rate − growth: ${r}% − ${g}% = ${d}%`,
+      `${div100(d)}: ${M$(N)} → ${M$(V)}`,`Upfront cost goes outside the bracket: ${M$(V)} − ${M$(U)} = ${M$(NPV)}`],
+    check:`${NPV>0?'Positive':'Negative'}: the stream is worth ${NPV>0?'more':'less'} than the ${M$(U)} it costs ✓`};
+},
+margin(h){
+  if(h){
+    const m=pick([10,15,20,25]);
+    if(Math.random()<.6){let R0,Tg,g,I;
+      do{R0=pick([1.2e9,1.5e9,1.8e9,2.1e9,2.4e9,3e9,4e9,6e8,8e8]);Tg=R0*m/100;g=ri(11,99)*10**(Math.floor(Math.log10(Tg))-2);I=Tg-g}while(g>Tg*.3||sig(I)>3||sig(Tg)>3);
+      return{q:`Revenue is ${M$(R0)}. The target net margin is ${m}%. Current net income is ${M$(I)}. How much more net income is needed?`,long:1,
+        parts:[{label:'Target net income',ans:Tg,units:1,show:M$(Tg)},{label:'Gap to close',ans:g,units:1,show:M$(g)}],
+        steps:[`Goal equation: target net income = ${m}% × revenue`,`10% of ${M$(R0)} = ${M$(R0/10)}`+(m!==10?`, so ${m}% = ${M$(Tg)}`:''),`Gap = target − current: ${M$(Tg)} − ${M$(I)} = ${M$(g)}`],
+        check:`${M$(I)} + ${M$(g)} = ${M$(Tg)}, which is ${m}% of ${M$(R0)} ✓`}}
+    let R0,al,cut,Cs;
+    do{R0=pick([2e8,3e8,4e8,5e8,6e8,8e8,1e9,1.2e9]);al=R0*(100-m)/100;cut=ri(11,60)*10**(Math.floor(Math.log10(R0))-2);Cs=al+cut}while(sig(Cs)>3||sig(al)>3);
+    return{q:`Revenue is ${M$(R0)} and costs are ${M$(Cs)}. The target margin is ${m}%. How much must costs fall?`,long:1,
+      parts:[{label:'Costs allowed at the target',ans:al,units:1,show:M$(al)},{label:'Cost cut needed',ans:cut,units:1,show:M$(cut)}],
+      steps:[`Goal equation: target profit = ${m}% × revenue, so allowed costs = ${100-m}% × revenue`,`${100-m}% of ${M$(R0)} = ${M$(R0)} − ${M$(R0*m/100)} = ${M$(al)}`,`Cut = current − allowed: ${M$(Cs)} − ${M$(al)} = ${M$(cut)}`],
+      check:`${M$(R0)} − ${M$(al)} = ${M$(R0*m/100)} profit, ${m}% of revenue ✓`};
+  }
+  let P,c1,c2;
+  do{P=pick([20,25,30,40,45,50,60,75,80,90,100,120,150]);c1=ri(4,40)/2;c2=R(c1-pick([.5,1,1.5,2,2.5,3]))}while(c2<=0||c1>P/3);
+  const a=R(P-(c1-c2));
+  return{q:`A product sells for ${D2(P)}. Its unit cost falls from ${D2(c1)} to ${D2(c2)}. What is the lowest price that keeps today's profit per unit?`,long:1,
+    parts:[{label:'',ans:a,tol:.005,show:D2(a)}],
+    steps:[`Goal: keep today's profit per unit: ${D2(P)} − ${D2(c1)} = ${D2(P-c1)}`,`New price = that profit + the new cost: ${D2(P-c1)} + ${D2(c2)} = ${D2(a)}`,
+      `Shortcut: cost fell ${D2(R(c1-c2))}, so price can fall the same: ${D2(P)} − ${D2(R(c1-c2))} = ${D2(a)}`],
+    check:`${D2(a)} − ${D2(c2)} = ${D2(P-c1)}, the same profit as today ✓`};
+},
+multi(){
+  const w=pick(['pct','pct','members','ev','roi']);
+  if(w==='pct'){let p,X,A;do{p=pick([75,80,85,90,110,115,120,125,150]);X=pick([4e4,6e4,7e4,8e4,12e4,2e5,24e4,8e5,1.6e6,2.4e6]);A=X*p/100}while(sig(A)>3);
+    const up=p>100,dp=Math.abs(p-100),part=X*dp/100;
+    return{q:`${p}% of ${M$(X)}`,parts:[{label:'',ans:A,units:1,show:M$(A)}],steps:[`${p}% = 100% ${up?'+':'−'} ${dp}%`,
+      `${dp}% of ${M$(X)} = ${M$(part)}`+(dp===15||dp===25?` (10% = ${M$(X/10)}, ${dp-10===5?'5%':'15%'} = ${M$(X*(dp-10)/100)})`:''),`${M$(X)} ${up?'+':'−'} ${M$(part)} = ${M$(A)}`],
+      check:`${up?'Bigger':'Smaller'} than ${M$(X)}, as a ${p}% multiplier should be ✓`}}
+  if(w==='members'){const m=pick([1200,1500,2000,2500,3000,3750,4000,5000]),pr=pick([20,25,40,50,60,80,100]),d=pick([10,15,20,25]),mo=pick([3,6,12]),
+    full=m*pr,off=full*d/100,disc=full-off,tot=disc*mo;
+    return{q:`${f(m)} members pay ${D2(pr)} a month, less a ${d}% discount, for ${mo} months. What is the total revenue?`,long:1,note:'One answer per step; within 2% counts.',
+      parts:[{label:'Monthly revenue at the list price',ans:full,units:1,show:M$(full)},{label:`Monthly revenue after the ${d}% discount`,ans:disc,units:1,show:M$(disc)},{label:`Total for ${mo} months`,ans:tot,units:1,show:M$(tot)}],
+      steps:[`Work at the round price first: ${f(m)} × ${D2(pr)} = ${M$(full)}`,d===15?`Take off 15% = 10% + 5%: ${M$(full/10)} + ${M$(full/20)} = ${M$(off)}`:`Take off ${d}%: ${d}% of ${M$(full)} = ${M$(off)}`,
+        `${M$(full)} − ${M$(off)} = ${M$(disc)} a month`,`× ${mo} months = ${M$(tot)}`],
+      check:`Rough: ${f(m)} × ${D2(pr*(100-d)/100)} net price × ${mo} months = ${M$(tot)} ✓`}}
+  if(w==='ev'){let k,S,V;do{k=pick([1.5,2.5,3.5,4,6,8,12]);S=pick([6e8,8e8,1.2e9,1.6e9,2.4e9,3.6e9,4.2e9]);V=k*S}while(sig(V)>3);
+    const fl=Math.floor(k);
+    return{q:`A company has sales of ${M$(S)}. Peers trade at ${k}× EV/sales. What is it worth?`,long:1,parts:[{label:'',ans:V,units:1,show:M$(V)}],
+      steps:k%1?[`Split the multiple: ${k} = ${fl} + 0.5`,`${fl} × ${M$(S)} = ${M$(fl*S)}`,`0.5 × ${M$(S)} = half = ${M$(S/2)}`,`Add: ${M$(fl*S)} + ${M$(S/2)} = ${M$(V)}`]:[`${k} × ${M$(S)} = ${M$(V)}`],
+      check:`${M$(V)} ÷ ${M$(S)} = ${k}× ✓`}}
+  let p,pay,cost,t,EV,roi;
+  do{p=pick([10,20,25,30,40,50]);pay=pick([2e6,3e6,4e6,4.5e6,6e6,8e6]);cost=pick([2e5,3e5,4e5,5e5,6e5,1e6]);t=pick([50,60,75,80,85,100,120]);EV=p*pay/100;roi=R((EV-cost)/cost*100,6)}
+  while(!Number.isInteger(roi)||Math.abs(roi-t)<5||roi<=-100||roi>400);
+  const y=roi>=t;
+  return{q:`A project has a ${p}% chance of paying ${M$(pay)}. It costs ${M$(cost)}. The target ROI is ${t}%.`,long:1,note:'One answer per step; within 2% counts.',
+    parts:[{label:'Expected value',ans:EV,units:1,show:M$(EV)},{label:'ROI (%)',ans:roi,show:roi+'%'},MC(`Does it clear the ${t}% target?`,y?'Yes':'No',[y?'No':'Yes'])],
+    steps:[`Expected value = probability × payoff: ${p}% × ${M$(pay)} = ${M$(EV)}`,`ROI = (EV − cost) ÷ cost = ${M$(EV-cost)} ÷ ${M$(cost)} = ${roi}%`,`${roi}% vs the ${t}% target → ${y?'clears it':'falls short'}`],
+    check:`${M$(cost)} × ${f(1+roi/100,2)} = ${M$(EV)} ✓`};
+},
+clv(){
+  let fm,A,ret,dd,den,top,V,q,al;
+  for(let t=0;t<5000;t++){
+    fm=pick(['sub','movie','direct']);ret=pick([50,60,75,80,90]);dd=pick([0,0,0,10,20]);den=(100+dd-ret)/100;
+    if(fm==='sub'){const pm=pick([8,10,12,15,16,20,24]),pp=pick([2,3,4]);A=pm*12/pp;
+      q=`A streaming plan costs ${D2(pm)} a month, shared by ${pp} people.`;al=`Annual revenue per person: ${D2(pm)} × 12 ÷ ${pp} = ${D2(A)}`}
+    else if(fm==='movie'){const n=pick([2,4,5,6,10,12]),pr=pick([8,10,12,15,20]),kp=pick([40,50,60,75]);A=n*pr*kp/100;
+      q=`A customer watches ${n} movies a year at ${D2(pr)} each; the studio keeps ${kp}%.`;al=`Annual revenue to the studio: ${n} × ${D2(pr)} × ${kp}% = ${D2(A)}`}
+    else{A=pick([60,80,100,120,150,200,240,300]);q=`A customer spends ${D2(A)} a year.`;al=''}
+    top=A*(1+dd/100);V=R(top/den,4);
+    if(!Number.isInteger(A)||![.1,.2,.25,.3,.4,.5].includes(R(den,6))||!Number.isInteger(V)||sig(V)>3)continue;break}
+  const parts=fm==='direct'?[]:[{label:'Annual revenue per customer',ans:A,show:D2(A)}];parts.push({label:'Lifetime value',ans:V,show:D2(V)});
+  const s=['Formula: CLV = annual revenue × (1 + discount rate) ÷ (1 + discount rate − retention)'];if(al)s.push(al);
+  s.push(dd?`Top: ${D2(A)} × ${f(1+dd/100,2)} = ${D2(top)}`:'No discounting, so the top is just the annual revenue',`Bottom: ${f(1+dd/100,2)} − ${f(ret/100,2)} = ${f(den,2)}`,`${D2(top)} ÷ ${f(den,2)} = ${D2(top)} × ${f(1/den,2)} = ${D2(V)}`);
+  return{q:`${q} Retention is ${ret}% a year${dd?`; the discount rate is ${dd}%`:', with no discounting'}. What is the lifetime value?`,long:1,
+    note:parts.length>1?'One answer per step; within 2% counts.':'',parts,steps:s,
+    check:dd?`About ${f(V/A,1)} years of revenue, which fits ${ret}% retention ✓`:`${ret}% retention means a customer stays about ${f(1/den,2)} years on average; ${D2(A)} × ${f(1/den,2)} = ${D2(V)} ✓`};
+},
+};
 const CATS=[['round','Round & adjust','×'],['split','Break apart','×'],['zeros','Move the zeros','×÷'],['sq','Squares','x²'],
 ['frac','Fractions → decimals','÷'],['fracpct','Percent as fraction','%'],['pct','Percent chunks','%'],['growth','Growth rate','%'],
 ['share','Market share','%'],['add','Group to tens','+'],['sub','Subtract from round','−'],['be','Break-even','$'],
-['zm','Zero drill ×','K·M','z'],['zd','Zero drill ÷','K·M','z'],['zp','Zero drill %','K·M','z']];
-return{G,CATS,f,R};
+['zm','Zero drill ×','K·M','z'],['zd','Zero drill ÷','K·M','z'],['zp','Zero drill %','K·M','z'],
+['bigdiv','Big-unit division','B÷K','c'],['perx','"Per X" rates','/1K','c'],['timeconv','Time-unit conversions','mo→yr','c'],['funnel','Funnels','→','c'],
+['perp','Perpetuity & NPV','PV','c'],['margin','Margins & target gaps','%','c'],['multi','Multipliers & discounts','×%','c'],['clv','Customer lifetime value','LTV','c']];
+return{G,CATS,f,R,sig};
 })();
 /*MATH-END*/
 {
@@ -370,11 +623,11 @@ const sec=ms=>(ms/1000).toFixed(1)+'s';
 
 function home(){
   $('len').innerHTML=[10,20,40].map(n=>`<button data-n="${n}" aria-pressed="${S.len==n}">${n}</button>`).join('');
-  $('cats').innerHTML=CATS.filter(c=>!c[3]).map(([id,nm,ic])=>`<button class="chip" data-c="${id}" aria-pressed="${S.on[id]}"><i>${ic}</i>${nm}</button>`).join('');
-  const zm=S.mode==='zeros';
-  $('mode').innerHTML=[['methods','All methods'],['zeros','Zero drill (K · M · B)']].map(([m,t])=>`<button data-m="${m}" aria-pressed="${(S.mode||'methods')===m}">${t}</button>`).join('');
-  $('mdesc').textContent=zm?'Simple numbers, big units. Split number from unit, combine the units (K × K = M), then move up or down a unit. Answer with the K / M / B keys.':'Every method below, mixed.';
-  $('catsec').hidden=zm;
+  $('cats').innerHTML=CATS.filter(c=>c[3]!=='z').map(([id,nm,ic])=>`<button class="chip" data-c="${id}" aria-pressed="${S.on[id]}"><i>${ic}</i>${nm}</button>`).join('');
+  const zm=S.mode==='zeros',cm=S.mode==='case';
+  $('mode').innerHTML=[['methods','All methods'],['zeros','Zero drill'],['case','Case math']].map(([m,t])=>`<button data-m="${m}" aria-pressed="${(S.mode||'methods')===m}">${t}</button>`).join('');
+  $('mdesc').textContent=zm?'Simple numbers, big units. Split number from unit, combine the units (K × K = M), then move up or down a unit. Answer with the K / M / B keys.':cm?'The 8 case-math types: big-unit division, per-X rates, time units, funnels, perpetuity and NPV, margins, multipliers, CLV. About 70% one-to-two moves, 30% multi-step chains; within 2% counts on multi-step.':'Every method below, mixed.';
+  $('catsec').hidden=zm||cm;
   $('weak').setAttribute('aria-pressed',!!S.weak);
   let N=0,C=0;
   $('rec').innerHTML=CATS.map(([id,nm])=>{const s=S.stats[id];if(!s||!s.n)return`<tr><td>${nm}</td><td>–</td><td>–</td><td>–</td></tr>`;
@@ -385,29 +638,61 @@ function home(){
 $('mode').onclick=e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.m;save();home()}};
 $('len').onclick=e=>{const b=e.target.closest('button');if(b){S.len=+b.dataset.n;save();home()}};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.c;
-  if(S.on[id]&&CATS.filter(c=>!c[3]&&S.on[c[0]]).length==1)return;S.on[id]=!S.on[id];save();home()};
+  if(S.on[id]&&CATS.filter(c=>c[3]!=='z'&&S.on[c[0]]).length==1)return;S.on[id]=!S.on[id];save();home()};
 $('all').onclick=()=>{for(const[c]of CATS)S.on[c]=true;save();home()};
 $('weak').onclick=()=>{S.weak=!S.weak;save();home()};
 $('reset').onclick=e=>{if(e.target.dataset.arm){S.stats={};save();delete e.target.dataset.arm;home()}else{e.target.dataset.arm=1;e.target.textContent='Tap again to erase your record'}};
 
-let run,cur,buf='',t0=0,revealed=false,last='';
+let run,cur,buf='',t0=0,revealed=false,last='',pi=0,res=[],tsel=null;
+const GROUP=Object.fromEntries(CATS.map(c=>[c[0],c[3]||'']));
 function choose(){
-  let act=S.mode==='zeros'?CATS.filter(c=>c[3]).map(c=>c[0]):CATS.filter(c=>!c[3]&&S.on[c[0]]).map(c=>c[0]);if(act.length>1)act=act.filter(c=>c!==last);
-  const w=act.map(id=>{if(!S.weak)return 1;const s=S.stats[id];if(!s||s.n<3)return 2;return 1+5*(1-s.c/s.n)+(s.t/s.n>12000?1.5:0)});
-  let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<act.length;i++){x-=w[i];if(x<=0)return act[i]}return act[act.length-1];
+  const z=S.mode==='zeros',cm=S.mode==='case';let pool,hard=false;
+  if(z)pool=CATS.filter(c=>c[3]==='z').map(c=>c[0]);
+  else if(cm){hard=Math.random()<.3;pool=hard?['funnel','perp','margin']:['bigdiv','perx','timeconv','perp','margin','multi','clv']}
+  else pool=CATS.filter(c=>c[3]!=='z'&&S.on[c[0]]).map(c=>c[0]);
+  if(pool.length>1)pool=pool.filter(c=>c!==last);
+  const W={bigdiv:3,timeconv:3,funnel:3,perp:2};
+  const w=pool.map(id=>{if(!S.weak)return 1;const b=W[id]||1,s=S.stats[id];if(!s||s.n<3)return 2*b;
+    return b*(1+5*(1-s.c/s.n)+(s.t/s.n>(GROUP[id]==='c'?45000:12000)?1.5:0))});
+  let x=Math.random()*w.reduce((a,b)=>a+b,0),id=pool[pool.length-1];
+  for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0){id=pool[i];break}}
+  if(!cm)hard=['perp','margin'].includes(id)&&Math.random()<.3;
+  if(id==='funnel')hard=true;
+  return[id,hard];
+}
+function prep(p){
+  if(!p.parts)p.parts=[{label:'',ans:p.ans,alts:p.alts,tol:p.tol,units:p.units,show:p.show||f(p.ans)}];
+  const multi=p.parts.length>1;
+  for(const q of p.parts){if(q.choices)continue;if(q.tol==null)q.tol=Math.abs(q.ans)*1e-6;if(q.rtol==null)q.rtol=multi?.02:0;if(q.show==null)q.show=f(q.ans)}
+  return p;
 }
 function start(){run={n:S.len,i:0,ok:0,bad:0,log:[]};show('drill');next()}
 function next(){
   if(run.i>=run.n)return done();
-  const id=choose();last=id;cur=G[id]();cur.cat=id;run.i++;
-  $('q').innerHTML=cur.q;$('q').className=cur.long?'long':'';$('note').textContent=cur.note||'';
-  buf='';draw();$('inp').className='';$('prog').textContent=`${run.i} of ${run.n}`;$('barf').style.width=(100*(run.i-1)/run.n)+'%';
-  $('pad').hidden=false;$('units').hidden=!cur.units;$('rev').hidden=true;revealed=false;t0=performance.now();
+  const[id,h]=choose();last=id;cur=prep(G[id](h));cur.cat=id;run.i++;pi=0;res=[];
+  const L=cur.q.replace(/<[^>]+>/g,'').length;
+  $('q').innerHTML=cur.q;$('q').className=L>90?'xl':cur.long?'long':'';$('qa').classList.toggle('top',L>90||cur.parts.length>1);
+  $('note').textContent=cur.note||'';$('plist').innerHTML='';
+  $('prog').textContent=`${run.i} of ${run.n}`;$('barf').style.width=(100*(run.i-1)/run.n)+'%';
+  $('rev').hidden=true;$('last').hidden=true;revealed=false;t0=performance.now();part();$('qa').scrollTop=0;
 }
-const draw=()=>{$('inp').textContent=buf};
+function part(){
+  const p=cur.parts[pi],n=cur.parts.length,lb=$('plabel');
+  lb.className='';lb.textContent=n>1?`Step ${pi+1} of ${n}: ${p.label}`:(p.label||'');lb.hidden=!lb.textContent;
+  buf='';tsel=null;$('inp').className='';
+  if(p.choices){$('inp').hidden=true;$('pad').hidden=true;const m=$('mc');m.hidden=false;
+    m.innerHTML=p.choices.map((c,i)=>`<button data-i="${i}"><i>${i+1}</i>${c}</button>`).join('')}
+  else{$('inp').hidden=false;$('mc').hidden=true;$('pad').hidden=false;$('units').hidden=!p.units;
+    const t=$('tun');t.hidden=!p.tunits;t.innerHTML=p.tunits?p.tunits.map(u=>`<button data-t="${u}" aria-pressed="false">${u}</button>`).join(''):''}
+  draw();
+}
+const draw=()=>{$('inp').innerHTML=buf+(tsel?` <small>${tsel}</small>`:'')};
+const parse=()=>{const m=buf.match(/^(-?[\d.]+)([KMBT]?)$/);return m?parseFloat(m[1])*({'':1,K:1e3,M:1e6,B:1e9,T:1e12}[m[2]]):NaN};
 function key(k){
   if(revealed){if(k==='E')next();return}
-  if(k==='E')return submit(false);
+  const p=cur.parts[pi];
+  if(p.choices){const i=+k-1;if(i>=0&&i<p.choices.length)answer(false,i);return}
+  if(k==='E')return answer(false);
   if(k==='C')buf='';else if(k==='BS')buf=buf.slice(0,-1);
   else if(k==='-')buf=buf.startsWith('-')?buf.slice(1):'-'+buf;
   else{const u=(buf.match(/[KMBT]$/)||[''])[0];let n=u?buf.slice(0,-1):buf;
@@ -415,37 +700,60 @@ function key(k){
     else{if(k==='.'){if(!n.includes('.'))n+=(/\d$/.test(n)?'':'0')+'.'}else if(n.replace(/[-.]/g,'').length<12)n+=k;buf=n+u}}
   draw();
 }
-function submit(skip){
-  if(revealed)return;const mU=buf.match(/^(-?[\d.]+)([KMBT]?)$/),u=mU?parseFloat(mU[1])*({'':1,K:1e3,M:1e6,B:1e9,T:1e12}[mU[2]]):NaN;if(!skip&&!isFinite(u))return;
-  const ms=performance.now()-t0,ok=!skip&&[cur.ans,...(cur.alts||[])].some(a=>Math.abs(u-a)<=cur.tol+1e-9);revealed=true;
-  ok?run.ok++:run.bad++;run.log.push({p:cur,u:skip?null:buf,ok,ms});
-  const s=S.stats[cur.cat]||(S.stats[cur.cat]={n:0,c:0,t:0});s.n++;if(ok)s.c++;s.t+=Math.min(ms,60000);save();
-  $('tg').textContent='✓ '+run.ok;$('tr').textContent='✗ '+run.bad;$('inp').className=skip?'':ok?'ok':'bad';
-  if(skip){buf='';draw()}
-  $('pad').hidden=true;const r=$('rev');r.hidden=false;
-  r.innerHTML=`<div class="verd ${ok?'ok':'bad'}">${ok?'✓ Correct':skip?'Skipped':'✗ Not quite'}<small>${sec(ms)}</small></div>
-  <p class="ansl">Answer: <b>${cur.show||f(cur.ans)}</b>${!ok&&!skip?` · you entered ${buf}`:''}</p>
+function setUnit(u){
+  tsel=tsel===u?null:u;for(const b of $('tun').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.t===tsel);
+  const lb=$('plabel');if(lb.className==='warn'){const p=cur.parts[pi],n=cur.parts.length;lb.className='';lb.textContent=n>1?`Step ${pi+1} of ${n}: ${p.label}`:(p.label||'');lb.hidden=!lb.textContent}
+  draw();
+}
+const row=(p,g)=>`<div class="pr ${g.st}"><span>${p.label||'Answer'}${g.st==='close'?'<small>close — rounding is fine here</small>':''}${g.st==='bad'?`<small>you: ${g.u}${g.why?` (${g.why})`:''}</small>`:''}${g.st==='skip'?'<small>skipped</small>':''}</span><b>${g.st==='ok'?'✓':g.st==='close'?'≈':'✗'} ${p.show}</b></div>`;
+function answer(skip,ci){
+  if(revealed)return;const p=cur.parts[pi];let g;
+  if(skip)g={st:'skip'};
+  else if(p.choices)g={st:ci===p.correct?'ok':'bad',u:p.choices[ci]};
+  else{const u=parse();if(!isFinite(u))return;
+    if(p.tunits&&!tsel){const lb=$('plabel');lb.hidden=false;lb.className='warn';lb.textContent='Pick a unit too (row above the keypad)';return}
+    const vals=[p.ans,...(p.alts||[])],ex=vals.some(a=>Math.abs(u-a)<=p.tol+1e-9),cl=!ex&&p.rtol>0&&vals.some(a=>Math.abs(u-a)<=p.rtol*Math.abs(a)),uok=!p.tunits||tsel===p.tans;
+    g={st:uok&&ex?'ok':uok&&cl?'close':'bad',u:buf+(tsel?' '+tsel:''),why:!uok&&(ex||cl)?'wrong unit':''}}
+  res.push(g);
+  if(cur.parts.length>1){$('plist').insertAdjacentHTML('beforeend',row(p,g));const l=$('last');l.hidden=false;l.className=g.st;l.innerHTML=`${p.label}: <b>${g.st==='ok'?'✓':g.st==='close'?'≈':'✗'} ${p.show}</b>`}
+  if(!skip&&pi<cur.parts.length-1){pi++;part();return}
+  while(res.length<cur.parts.length)res.push({st:'skip'});
+  finish(skip);
+}
+function finish(skip){
+  revealed=true;const ms=performance.now()-t0,ok=res.every(r=>r.st==='ok'||r.st==='close'),close=ok&&res.some(r=>r.st==='close');
+  ok?run.ok++:run.bad++;run.log.push({p:cur,res,ok,ms,skip});
+  const s=S.stats[cur.cat]||(S.stats[cur.cat]={n:0,c:0,t:0});s.n++;if(ok)s.c++;s.t+=Math.min(ms,cur.parts.length>1?180000:60000);save();
+  $('tg').textContent='✓ '+run.ok;$('tr').textContent='✗ '+run.bad;
+  const one=cur.parts.length===1,p0=cur.parts[0],g0=res[0],fin=cur.parts[cur.parts.length-1];
+  if(one&&!p0.choices)$('inp').className=skip?'':g0.st==='bad'?'bad':'ok';
+  if(one&&p0.choices&&!skip)$('plist').innerHTML=row({...p0,label:'Your pick'},g0);
+  $('pad').hidden=true;$('mc').hidden=true;$('plabel').hidden=true;$('last').hidden=true;$('inp').hidden=!one||!!p0.choices;
+  const r=$('rev');r.hidden=false;
+  r.innerHTML=`<div class="verd ${ok?'ok':'bad'}">${close?'≈ Close — rounding is fine here':ok?'✓ Correct':skip?'Skipped':'✗ Not quite'}<small>${sec(ms)}</small></div>
+  <p class="ansl">${one?'Answer':'Final answer'}: <b>${fin.show}</b>${one&&g0.st==='close'?` · you entered ${g0.u}; exact figure shown`:''}${one&&g0.st==='bad'?` · you entered ${g0.u}${g0.why?` (${g0.why})`:''}`:''}</p>
   ${walk(cur)}<button class="next" id="nx">${run.i>=run.n?'See results':'Next question'}</button>`;
   r.scrollTop=0;$('nx').onclick=next;$('nx').focus({preventScroll:true});
 }
-const walk=p=>`<span class="tag">${NAME[p.cat]}</span><ol class="st">${p.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${p.alt?`<p class="alt">${p.alt}</p>`:''}`;
+const walk=p=>`<span class="tag">${NAME[p.cat]}</span><ol class="st">${p.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${p.check?`<p class="chk"><b>Sense check:</b> ${p.check}</p>`:''}${p.alt?`<p class="alt">${p.alt}</p>`:''}`;
 function done(){
   const L=run.log;if(!L.length)return home();
   $('score').textContent=`${run.ok} / ${L.length}`;
   const avg=L.reduce((a,x)=>a+x.ms,0)/L.length;$('sum').textContent=`${Math.round(100*run.ok/L.length)}% right · ${sec(avg)} average per question`;
   const by={};for(const x of L){const b=by[x.p.cat]||(by[x.p.cat]={n:0,c:0,t:0});b.n++;b.c+=x.ok;b.t+=x.ms}
   $('bym').innerHTML=Object.entries(by).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).map(([id,b])=>`<tr><td>${NAME[id]}</td><td class="${b.c<b.n?'low':''}">${b.c}/${b.n}</td><td>${sec(b.t/b.n)}</td></tr>`).join('');
-  const m=L.filter(x=>!x.ok);
-  $('miss').innerHTML=m.length?m.map(x=>`<details><summary>${x.p.q} <span>= ${x.p.show||f(x.p.ans)}${x.u!==null?` · you: ${x.u}`:' · skipped'}</span></summary>${walk(x.p)}</details>`).join(''):'<p>No misses. Clean set.</p>';
+  const m=L.filter(x=>!x.ok),cut=t=>{t=t.replace(/<[^>]+>/g,'');return t.length>70?t.slice(0,68)+'…':t};
+  $('miss').innerHTML=m.length?m.map(x=>`<details><summary>${cut(x.p.q)} <span>= ${x.p.parts[x.p.parts.length-1].show}${x.skip?' · skipped':''}</span></summary>${x.p.parts.length>1||x.p.parts[0].choices?`<div class="plist">${x.p.parts.map((p,i)=>row(p,x.res[i])).join('')}</div>`:''}${walk(x.p)}</details>`).join(''):'<p>No misses. Clean set.</p>';
   show('done');
 }
 $('start').onclick=start;$('again').onclick=start;$('home2').onclick=home;
 $('quit').onclick=()=>run.log.length?done():home();
-$('skip').onclick=()=>revealed?next():submit(true);
-$('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
+$('skip').onclick=()=>revealed?next():answer(true);
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)setUnit(b.dataset.t);else key(b.dataset.k)};
+$('mc').onclick=e=>{const b=e.target.closest('button');if(b)answer(false,+b.dataset.i)};
 document.addEventListener('keydown',e=>{
-  if($('drill').hidden)return;const k=e.key;
-  if(/^\d$/.test(k)||k==='.')key(k);else if(/^[kmbt]$/i.test(k)&&cur&&cur.units)key(k.toUpperCase());else if(k==='-')key('-');else if(k==='Backspace')key('BS');
+  if($('drill').hidden)return;const k=e.key,p=cur&&cur.parts[pi];
+  if(/^\d$/.test(k)||k==='.')key(k);else if(/^[kmbt]$/i.test(k)&&p&&p.units)key(k.toUpperCase());else if(k==='-')key('-');else if(k==='Backspace')key('BS');
   else if(k==='Enter'){e.preventDefault();key('E')}else if(k==='Escape')$('quit').click();else return;
 });
 home();
