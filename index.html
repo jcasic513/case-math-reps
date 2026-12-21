@@ -88,7 +88,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .ans{display:flex;flex-direction:column;align-items:center;padding:0 20px 6px}
 .pr b{white-space:normal!important;text-align:right;max-width:58%}
 #q.xl{font-size:clamp(16px,4.4vw,18px);line-height:1.5;max-width:40ch;text-align:left;letter-spacing:0;font-weight:400}
-#plist,.plist{width:100%;max-width:440px;margin-top:10px}
+#plist,.plist{width:100%;max-width:440px;margin-top:10px}#rev .plist{max-width:none;margin:0 0 14px}
 .pr{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 2px;font-size:15px;text-align:left}
 .pr b{white-space:nowrap;font-weight:600}.pr.ok b,.pr.close b{color:var(--ok)}.pr.bad b,.pr.skip b{color:var(--bad)}
 .pr small{display:block;color:var(--mute);font-size:13px}
@@ -732,7 +732,7 @@ function finish(skip){
   const r=$('rev');r.hidden=false;
   r.innerHTML=`<div class="verd ${ok?'ok':'bad'}">${close?'≈ Close — rounding is fine here':ok?'✓ Correct':skip?'Skipped':'✗ Not quite'}<small>${sec(ms)}</small></div>
   <p class="ansl">${one?'Answer':'Final answer'}: <b>${fin.show}</b>${one&&g0.st==='close'?` · you entered ${g0.u}; exact figure shown`:''}${one&&g0.st==='bad'?` · you entered ${g0.u}${g0.why?` (${g0.why})`:''}`:''}</p>
-  ${walk(cur)}<button class="next" id="nx">${run.i>=run.n?'See results':'Next question'}</button>`;
+  ${one?'':`<div class="plist">${cur.parts.map((q,i)=>row(q,res[i])).join('')}</div>`}${walk(cur)}<button class="next" id="nx">${run.i>=run.n?'See results':'Next question'}</button>`;
   r.scrollTop=0;$('nx').onclick=next;$('nx').focus({preventScroll:true});
 }
 const walk=p=>`<span class="tag">${NAME[p.cat]}</span><ol class="st">${p.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${p.check?`<p class="chk"><b>Sense check:</b> ${p.check}</p>`:''}${p.alt?`<p class="alt">${p.alt}</p>`:''}`;
