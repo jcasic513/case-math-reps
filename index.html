@@ -538,13 +538,13 @@ margin(h){
     if(Math.random()<.6){let R0,Tg,g,I;
       do{R0=pick([1.2e9,1.5e9,1.8e9,2.1e9,2.4e9,3e9,4e9,6e8,8e8]);Tg=R0*m/100;g=ri(11,99)*10**(Math.floor(Math.log10(Tg))-2);I=Tg-g}while(g>Tg*.3||sig(I)>3||sig(Tg)>3);
       return{q:`Revenue is ${M$(R0)}. The target net margin is ${m}%. Current net income is ${M$(I)}. How much more net income is needed?`,long:1,
-        parts:[{label:'Target net income',ans:Tg,units:1,show:M$(Tg)},{label:'Gap to close',ans:g,units:1,show:M$(g)}],
+        parts:[{label:`Net income at a ${m}% margin`,ans:Tg,units:1,show:M$(Tg)},{label:'Extra net income needed',ans:g,units:1,show:M$(g)}],
         steps:[`Goal equation: target net income = ${m}% × revenue`,`10% of ${M$(R0)} = ${M$(R0/10)}`+(m!==10?`, so ${m}% = ${M$(Tg)}`:''),`Gap = target − current: ${M$(Tg)} − ${M$(I)} = ${M$(g)}`],
         check:`${M$(I)} + ${M$(g)} = ${M$(Tg)}, which is ${m}% of ${M$(R0)} ✓`}}
     let R0,al,cut,Cs;
-    do{R0=pick([2e8,3e8,4e8,5e8,6e8,8e8,1e9,1.2e9]);al=R0*(100-m)/100;cut=ri(11,60)*10**(Math.floor(Math.log10(R0))-2);Cs=al+cut}while(sig(Cs)>3||sig(al)>3);
+    do{R0=pick([2e8,3e8,4e8,5e8,6e8,8e8,1e9,1.2e9]);al=R0*(100-m)/100;const b=10**(Math.floor(Math.log10(R0))-2);cut=Math.round(R0*ri(30,150)/1000/b)*b;Cs=al+cut}while(sig(Cs)>3||sig(al)>3||sig(cut)>2||Cs>=R0*.98);
     return{q:`Revenue is ${M$(R0)} and costs are ${M$(Cs)}. The target margin is ${m}%. How much must costs fall?`,long:1,
-      parts:[{label:'Costs allowed at the target',ans:al,units:1,show:M$(al)},{label:'Cost cut needed',ans:cut,units:1,show:M$(cut)}],
+      parts:[{label:`Cost level that hits a ${m}% margin`,ans:al,units:1,show:M$(al)},{label:'How much costs must fall',ans:cut,units:1,show:M$(cut)}],
       steps:[`Goal equation: target profit = ${m}% × revenue, so allowed costs = ${100-m}% × revenue`,`${100-m}% of ${M$(R0)} = ${M$(R0)} − ${M$(R0*m/100)} = ${M$(al)}`,`Cut = current − allowed: ${M$(Cs)} − ${M$(al)} = ${M$(cut)}`],
       check:`${M$(R0)} − ${M$(al)} = ${M$(R0*m/100)} profit, ${m}% of revenue ✓`};
   }
