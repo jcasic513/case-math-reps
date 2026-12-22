@@ -712,6 +712,8 @@ function answer(skip,ci){
   else if(p.choices)g={st:ci===p.correct?'ok':'bad',u:p.choices[ci]};
   else{const u=parse();if(!isFinite(u))return;
     if(p.tunits&&!tsel){const lb=$('plabel');lb.hidden=false;lb.className='warn';lb.textContent='Pick a unit too (row above the keypad)';return}
+    if(p.units&&!/[KMBT]$/.test(buf)&&Math.abs(p.ans)>=1000){const sc=[1e3,1e6,1e9,1e12].find(v=>[p.ans,...(p.alts||[])].some(a=>Math.abs(u*v-a)<=Math.max(p.tol,(p.rtol||0)*Math.abs(a))+1e-9));
+      if(sc){const lb=$('plabel');lb.hidden=false;lb.className='warn';lb.textContent=`${buf} what? Tap K, M or B to add the unit`;return}}
     const vals=[p.ans,...(p.alts||[])],ex=vals.some(a=>Math.abs(u-a)<=p.tol+1e-9),cl=!ex&&p.rtol>0&&vals.some(a=>Math.abs(u-a)<=p.rtol*Math.abs(a)),uok=!p.tunits||tsel===p.tans;
     g={st:uok&&ex?'ok':uok&&cl?'close':'bad',u:buf+(tsel?' '+tsel:''),why:!uok&&(ex||cl)?'wrong unit':''}}
   res.push(g);
