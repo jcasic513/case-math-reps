@@ -696,7 +696,7 @@ function key(k){
   if(k==='C')buf='';else if(k==='BS')buf=buf.slice(0,-1);
   else if(k==='-')buf=buf.startsWith('-')?buf.slice(1):'-'+buf;
   else{const u=(buf.match(/[KMBT]$/)||[''])[0];let n=u?buf.slice(0,-1):buf;
-    if('KMBT'.includes(k))buf=n+(u===k?'':k);
+    if('KMBT'.includes(k))buf=n+k;
     else{if(k==='.'){if(!n.includes('.'))n+=(/\d$/.test(n)?'':'0')+'.'}else if(n.replace(/[-.]/g,'').length<12)n+=k;buf=n+u}}
   draw();
 }
