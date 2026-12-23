@@ -103,6 +103,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .mc button i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--cb2);color:var(--navy);font-weight:600;font-size:14px;display:grid;place-items:center}
 @media(hover:hover){.mc button:hover{border-color:var(--cb)}}
 .chk{background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px}.chk b{color:var(--navy)}
+#mode{display:grid;grid-template-columns:1fr 1fr}
 .mdesc{color:var(--mute);font-size:14px;margin:8px 0 0}
 .pad .w2{grid-column:span 2}.pad .fn{font-size:16px;font-weight:500;color:var(--mute)}
 .pad .sub{background:var(--cb);border-color:var(--cb);color:var(--ink);font-weight:600}
@@ -233,6 +234,56 @@ const D2=(v,c='$')=>(v<0?'−':'')+c+(Number.isInteger(R(Math.abs(v),6))?f(Math.
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const MC=(label,right,wrongs)=>{const ch=shuf([right,...wrongs]);return{label,choices:ch,correct:ch.indexOf(right),show:right}};
 const div100=d=>`÷ ${d}% = × ${f(100/d,2)}`;
+const KB={deck:[],items:[
+['What is gross profit?','Revenue − cost of goods sold (COGS)',['Revenue − all operating costs','Revenue − COGS − SG&A','Net income + taxes'],['Gross profit takes off only the direct cost of making or buying what you sold','Operating costs (SG&A, R&D) come off later, on the way to operating profit']],
+['What is operating profit (EBIT)?','Gross profit − operating expenses, including D&A',['Gross profit − interest','Revenue − COGS','EBITDA + D&A'],['EBIT = earnings before interest and taxes','It is what the business itself earns, before how it is financed (interest) and taxed']],
+['EBITDA adds what back to operating profit (EBIT)?','Depreciation and amortization',['Interest and taxes','Capital spending','SG&A'],['EBITDA = EBIT + D&A','D&A are non-cash charges, so EBITDA is closer to the cash the operations produce']],
+['Why do buyers use EBITDA multiples in M&A?','It compares operating earnings before debt and accounting choices',['It includes capital spending','It equals free cash flow','Accounting rules require it'],['EBITDA ignores how a company is financed (interest) and how it depreciates assets','That makes companies with different debt and asset bases easier to compare. It is not cash flow: it ignores capex and working capital']],
+['What separates operating profit (EBIT) from net income?','Interest and taxes',['Depreciation and amortization','COGS and SG&A','Capital spending'],['EBIT − interest = pre-tax income; − taxes = net income']],
+['A company is valued at $300M at 6× EBITDA. How do you find the EBITDA?','Divide: $300M ÷ 6 = $50M',['Multiply: $300M × 6 = $1.8B','Subtract: $300M − 6 = $294M','Divide by 6%: $5B'],['Value = EBITDA × multiple, so EBITDA = value ÷ multiple','Gut check: EBITDA must be smaller than the price it supports']],
+['What is contribution margin per unit?','Price − variable cost per unit',['Price − total cost per unit','Revenue − fixed costs','Gross profit ÷ units'],['It is what each extra unit adds toward fixed costs and profit','Fixed costs do not change with one more unit, so they stay out']],
+['What is the break-even volume?','Fixed costs ÷ (price − variable cost per unit)',['Fixed costs ÷ price','(Fixed + variable costs) ÷ price','Variable cost ÷ margin'],['Each unit contributes price − variable cost; you need enough units to cover fixed costs','The answer is a count of units, not dollars']],
+['A project has a positive NPV. What does that mean?','It earns more than the discount rate after repaying the investment',['It pays back within one year','Revenue beats costs every year','Its IRR is below the discount rate'],['NPV = present value of future cash flows − upfront investment','Positive: it clears the required return and creates value; negative: it falls short']],
+['What is IRR?','The discount rate at which NPV = 0',['Return on investment per year','The required return set by investors','The growth rate of cash flows'],['If IRR is above your required return, NPV at that return is positive']],
+['A project\'s NPV is $8B and it costs $3B upfront. What value does it add?','$8B: NPV already subtracts the investment',['$5B: subtract the $3B','$11B: add the $3B','$2.7B: divide by the cost'],['NPV = PV of cash flows − investment, so the cost is already inside it','Subtracting capex again counts it twice']],
+['You have a fixed budget and many projects. How do you rank them?','By NPV ÷ investment (profitability index), then fill the budget from the top',['By total NPV only','By lowest upfront cost','By shortest payback'],['The profitability index shows value created per dollar spent','Fill the budget from the top; check whether leftover budget fits a smaller project']],
+['What does the payback period ignore?','The time value of money and cash after payback',['Upfront investment','Annual profit','Fixed costs'],['Payback = investment ÷ annual cash; it is quick but says nothing about value after you break even','NPV fixes both gaps']],
+['What is ROI?','(Gain − cost) ÷ cost',['Gain ÷ revenue','Profit ÷ assets','Cost ÷ gain'],['Example: spend $500K, expect $900K back: ($900K − $500K) ÷ $500K = 80%']],
+['Value of a cash flow that grows forever?','Cash flow ÷ (discount rate − growth rate)',['Cash flow × (rate − growth)','Cash flow ÷ (rate + growth)','Cash flow × growth ÷ rate'],['A growing perpetuity: $450K ÷ (15% − 5%) = $4.5M','Growth makes the stream worth more, so it shrinks the bottom of the fraction']],
+['Dividing by 10% is the same as…','Multiplying by 10',['Multiplying by 0.1','Dividing by 10','Adding 10%'],['10% = 0.1, and ÷ 0.1 = × 10','$100M ÷ 10% = $1B. The value is bigger than the profit, as a perpetuity should be']],
+['The discount rate goes up. What happens to NPV?','It falls',['It rises','No change','It doubles'],['Future cash is worth less today at a higher rate, so the present value falls']],
+['Should money already spent on a project affect whether to continue?','No: it is a sunk cost; only future costs and gains matter',['Yes: you must earn it back','Only if it is over half the budget','Yes, if it is recent'],['Decide on what you get from here on versus what it costs from here on']],
+['What is opportunity cost?','The value of the best option you give up',['Money already spent','The cost of capital equipment','Any unexpected cost'],['Example: shelf space earning $300 per sq ft today; a new category must beat that, not just break even']],
+['Which cost is usually variable?','Raw materials per unit made',['Rent','Salaried HQ staff','Insurance'],['Variable costs move with volume; fixed costs stay the same within a range of volume']],
+['Price $100, cost $60. What is the gross margin?','40%',['60%','67%','$40'],['Margin = (price − cost) ÷ price = $40 ÷ $100 = 40%','Markup uses cost as the base instead: $40 ÷ $60 = 67%']],
+['Price $100, cost $60. What is the markup?','67%',['40%','60%','160%'],['Markup = (price − cost) ÷ cost = $40 ÷ $60 ≈ 67%','Margin uses price as the base: 40%']],
+['What is relative market share?','Your share ÷ the largest competitor\'s share',['Your sales ÷ total market sales','Your share − the leader\'s share','Your growth ÷ market growth'],['Example: 20% vs. the leader at 40% → 0.5. Above 1 means you are the leader']],
+['$3B of sales in a $20B market. What share is that?','15%',['6%','1.5%','67%'],['3 ÷ 20 = 15 ÷ 100 = 15%','Gut check: 10% would be $2B, so a bit more than 10%']],
+['Revenue grows from $100M to $121M in 2 years. Annual growth (CAGR)?','10% a year',['10.5% a year','21% a year','11% a year'],['1.1 × 1.1 = 1.21, so 10% a year','CAGR is compounded, so it is a bit less than the total ÷ years']],
+['How do enterprise value and equity value relate?','EV = equity value + net debt',['EV = equity value − net debt','EV = equity value × the multiple','They are the same'],['EV is the value of the whole business, to lenders and owners','EV/EBITDA multiples give EV; take off net debt to get what owners receive']],
+['What is cannibalization?','New sales that come from your own existing products',['Losing share to a competitor','Cutting prices to win volume','Buying a competitor'],['Count only truly new sales: new revenue − revenue lost from your old products','Ask whether new customers are new or just switching']],
+['What are economies of scale?','Unit cost falls as volume rises',['Revenue rises with price','Costs rise with volume','Prices fall as the market grows'],['Fixed costs spread over more units; buying power improves with size']],
+['Which of these is a cost synergy in a merger?','Closing duplicate head offices',['Cross-selling to each other\'s customers','Entering a new region together','Raising prices'],['Cost synergies cut duplicated costs (G&A, sites, purchasing)','Revenue synergies grow sales (cross-sell, new channels). Cost synergies are usually more reliable']],
+['A carmaker buys its steel supplier. What is that?','Vertical integration',['Horizontal integration','A conglomerate merger','A joint venture'],['Vertical: buying up or down your own value chain (supplier or distributor)','Horizontal: buying a competitor at the same stage']],
+['Demand is price-elastic. What happens if you raise price?','Revenue falls, because volume drops by a bigger %',['Revenue rises','Volume does not change','Costs fall'],['Elastic: the % change in volume is bigger than the % change in price','Check price sensitivity before a price change']],
+['In value-based pricing, what sets the ceiling price?','The customer\'s economic gain from the product',['Our cost plus a markup','The competitor\'s price','The market average price'],['Floor = our cost; ceiling = the value to the customer; aim to capture a share (often 25–50%) of that value']],
+['What is customer lifetime value (CLV)?','Total value from a customer over the whole relationship',['Revenue in the first year','Cost to acquire a customer','Average order size'],['No discounting: CLV ≈ annual value ÷ (1 − retention)','With 90% retention, a customer stays about 10 years']],
+['Churn is 20% a year. About how long does the average customer stay?','5 years',['20 years','2 years','8 years'],['Average life ≈ 1 ÷ churn = 1 ÷ 20% = 5 years']],
+['What does CAC payback measure?','Months for a customer\'s margin to repay what it cost to win them',['Months to repay all debt','Time to build a product','Customer retention'],['CAC payback = acquisition cost ÷ monthly margin per customer']],
+['What are inventory turns?','COGS ÷ average inventory',['Revenue ÷ total assets','Inventory ÷ sales','Units sold ÷ stores'],['Higher turns mean less cash tied up in stock','Days of inventory = 365 ÷ turns']],
+['What is depreciation?','A non-cash charge spreading an asset\'s cost over its life',['Cash paid for a new asset','A tax paid each year','A loss from selling an asset'],['The cash left when the asset was bought (capex)','That is why EBITDA adds it back']],
+['A company buys a machine for $2M. Capex or opex?','Capex',['Opex','Neither','COGS'],['Capex buys long-lived assets and is depreciated over time','Opex (rent, salaries) is expensed in the year it happens']],
+['What is free cash flow?','Operating cash flow − capital spending',['Net income + taxes','EBITDA − interest','Revenue − COGS'],['It is the cash left over for lenders and owners after keeping the business running']],
+['What sets a process\'s capacity?','The slowest step (the bottleneck)',['The fastest step','The average of all steps','Total headcount'],['Work through each step\'s capacity: (hours × people) ÷ hours per unit','Adding people anywhere but the bottleneck adds nothing']],
+['A cumulative chart shows the top 25 of 500 customers at 80% of revenue. So what?','5% of customers bring 80% of revenue: high concentration',['Each of the 25 brings 80%','Revenue is spread evenly','The 25 are growing fastest'],['Cumulative means each bar includes everything before it','So-what: losing one big customer hurts; focus sales on the top accounts']],
+['A new hotel has $15M a year of fixed costs. Where do they go in a payback calculation?','Subtract them from each year\'s profit',['Add them to the upfront cost','Ignore them','Divide them by the build cost'],['Payback = upfront cost ÷ annual net gain','Fixed costs recur yearly, so they lower the annual gain; they are not part of the one-time build cost']],
+['A dig has a 20% chance of finding an artifact worth $4.5M. What is the expected value?','$900K',['$4.5M','$3.6M','$450K'],['Expected value = probability × payoff = 20% × $4.5M','Compare that with the cost to get the expected ROI']],
+['A $20M building will be used for 5 years. What is its annual cost for a yearly comparison?','$4M a year',['$20M a year','$100M a year','$2M a year'],['Spread (amortize) the upfront cost over its useful life: $20M ÷ 5','Then compare revenue with opex + $4M a year']],
+['High fixed costs and low variable costs mean…','Profit swings a lot with volume (high operating leverage)',['Profit is stable whatever the volume','Margins are always low','Break-even volume is low'],['Once fixed costs are covered, most of each extra sale is profit; below break-even, losses grow fast']],
+['A margin target is 20% of $2.1B revenue. What should you write first?','The goal equation: target net income = 20% × revenue',['The current cost lines','The industry average margin','Last year\'s revenue growth'],['Write the goal as an equation, then solve for the unknown: 20% × $2.1B = $420M','Then gap = target − current']],
+['In "$1.5M a month from parking fees", what is $1.5M?','Revenue',['Profit','Margin','EBITDA'],['Fees collected are revenue; profit is what is left after costs','Use the right word every time: it is a common slip in cases']],
+['How do you find the gap to a revenue growth target?','Target − current, with the target written as a number',['Current × growth rate only','Target ÷ current','Average of target and current'],['Example: grow 10% on $250M → target $275M → gap $25M of new revenue']]
+]};
 const G={
 round(){
   const dec=Math.random()<.5;let a=ri(12,98);if(a%10==0)a++;
@@ -548,6 +599,11 @@ margin(h){
       steps:[`Goal equation: target profit = ${m}% × revenue, so allowed costs = ${100-m}% × revenue`,`${100-m}% of ${M$(R0)} = ${M$(R0)} − ${M$(R0*m/100)} = ${M$(al)}`,`Cut = current − allowed: ${M$(Cs)} − ${M$(al)} = ${M$(cut)}`],
       check:`${M$(R0)} − ${M$(al)} = ${M$(R0*m/100)} profit, ${m}% of revenue ✓`};
   }
+  if(Math.random()<.35){let v1,v2,u,cl;do{v1=pick([40,50,60,75,80,90]);v2=pick([10,15,20,25,30]);u=pick([6,8,9,10,12,15,18]);cl=R(u*v1/(v1+v2),6)}while(!Number.isInteger(cl*100)||cl===u);
+    const sh1=R(100*v1/(v1+v2),2);
+    return{q:`You sell a $${v1} product; a partner sells a $${v2} add-on. Sold together, the bundle fetches $${v1+v2+u}. Split the uplift by the value each brings: how much of the extra should you claim?`,long:1,
+      parts:[{label:'',ans:cl,tol:.01,show:D2(cl)}],steps:[`Uplift = bundle price − separate prices: $${v1+v2+u} − $${v1+v2} = $${u}`,`Your share of the value: $${v1} ÷ $${v1+v2} = ${f(sh1,1)}%`,`Claim ${f(sh1,1)}% × $${u} = ${D2(cl)}`],
+      check:`You bring most of the value, so you should take most of the $${u}: ${D2(cl)} vs. ${D2(R(u-cl,6))} for the partner ✓`}}
   let P,c1,c2;
   do{P=pick([20,25,30,40,45,50,60,75,80,90,100,120,150]);c1=ri(4,40)/2;c2=R(c1-pick([.5,1,1.5,2,2.5,3]))}while(c2<=0||c1>P/3);
   const a=R(P-(c1-c2));
@@ -603,13 +659,156 @@ clv(){
     note:parts.length>1?'One answer per step; within 2% counts.':'',parts,steps:s,
     check:dd?`About ${f(V/A,1)} years of revenue, which fits ${ret}% retention ✓`:`${ret}% retention means a customer stays about ${f(1/den,2)} years on average; ${D2(A)} × ${f(1/den,2)} = ${D2(V)} ✓`};
 },
+valuation(h){
+  const w=h?'hard':pick(['implied','implied','value','perp']);
+  if(w==='implied'){let P,m,E;do{P=pick([1.2e8,1.5e8,2e8,2.4e8,3e8,3.6e8,4.5e8,6e8,9e8,1.2e9]);m=pick([4,5,6,7.5,8,10,12,15]);E=P/m}while(!Number.isInteger(E)||sig(E)>3);
+    return{q:`The owner wants to sell for ${M$(P)}. Buyers pay ${m}× EBITDA. What EBITDA does the company need?`,long:1,parts:[{label:'',ans:E,units:1,show:M$(E)}],
+      steps:['Value = EBITDA × multiple, so EBITDA = value ÷ multiple. Divide; don\'t multiply',`${M$(P)} ÷ ${m} = ${M$(E)}`+(m===7.5?' (÷ 7.5 = × 2, then ÷ 15)':m===15?' (÷ 3, then ÷ 5)':m===12?' (÷ 4, then ÷ 3)':'')],
+      check:`${M$(E)} × ${m} = ${M$(P)} ✓`}}
+  if(w==='value'){let E,m,V;do{E=pick([1.5e7,2e7,2.5e7,3e7,4e7,4.5e7,6e7,8e7,1.2e8]);m=pick([5,6,7,8,9,10,12,6.5,7.5]);V=E*m}while(sig(V)>3);
+    const fl=Math.floor(m);
+    return{q:`EBITDA is ${M$(E)}. Comparable deals went for ${m}× EBITDA. What is the company worth?`,long:1,parts:[{label:'',ans:V,units:1,show:M$(V)}],
+      steps:m%1?['Value = EBITDA × multiple',`Split the multiple: ${m} = ${fl} + 0.5`,`${fl} × ${M$(E)} = ${M$(fl*E)}; half of ${M$(E)} = ${M$(E/2)}`,`Add: ${M$(V)}`]:['Value = EBITDA × multiple',`${m} × ${M$(E)} = ${M$(V)}`],
+      check:`${M$(V)} ÷ ${M$(E)} = ${m}× ✓`}}
+  if(w==='perp'){let P,r,V;do{P=pick([2e6,4e6,5e6,8e6,1.2e7,2e7,5e7,1e8,1.5e8]);r=pick([5,8,10,12.5,20,25]);V=P*100/r}while(!Number.isInteger(V)||sig(V)>3);
+    return{q:`A business makes ${M$(P)} of profit a year, steady forever. Investors want a ${r}% return. What is it worth?`,long:1,parts:[{label:'',ans:V,units:1,show:M$(V)}],
+      steps:['Steady profit forever is a perpetuity: value = annual profit ÷ required return',`${div100(r)}: ${M$(P)} → ${M$(V)}`,`Careful: dividing by ${r}% means × ${f(100/r,2)}, not "× ${r}%"`],
+      check:`${r}% of ${M$(V)} = ${M$(P)} a year ✓`}}
+  let Rv,C,P,r,V,pr,gap;
+  for(let t=0;t<5000;t++){Rv=pick([2e8,2.5e8,3e8,4e8,5e8,6e8]);C=Rv*pick([60,65,70,75,80])/100;P=Rv-C;r=pick([8,10,12.5,20]);V=P*100/r;
+    pr=V*(1+pick([-.2,-.1,-.05,.05,.1,.2]));gap=V-pr;
+    if(!Number.isInteger(V)||sig(V)>3||sig(pr)>3||sig(C)>3)continue;break}
+  const ctx=pick(['A sports team','A regional cinema chain','A software firm','A hotel group']),y=gap>=0;
+  return{q:`${ctx} brings in ${M$(Rv)} a year and spends ${M$(C)}. Profit stays flat. The buyer wants ${r===8?'an':'a'} ${r}% return. The asking price is ${M$(pr)}.`,long:1,note:'One answer per step; within 2% counts.',
+    parts:[{label:'Annual profit',ans:P,units:1,show:M$(P)},{label:`Value at ${r===8?'an':'a'} ${r}% return`,ans:V,units:1,show:M$(V)},{label:'Value minus asking price',ans:gap,units:1,show:M$(gap)},
+      MC('Buy at the asking price?',y?'Yes: it is worth more than the price':'No: the price is above the value',[y?'No: the price is above the value':'Yes: it is worth more than the price'])],
+    steps:['Equation: value = annual profit ÷ required return; compare it with the price',`Profit: ${M$(Rv)} − ${M$(C)} = ${M$(P)}`,`${div100(r)}: ${M$(P)} → ${M$(V)}`,`Against the price: ${M$(V)} − ${M$(pr)} = ${M$(gap)} → ${y?'worth buying':'too expensive'}`],
+    check:`${r}% of ${M$(V)} = ${M$(P)} a year ✓`};
+},
+capacity(h){
+  const P=pick([{u:'suits',s:'suit',st:['Measuring','Sewing','Finishing'],w:'tailors'},{u:'orders',s:'order',st:['Prep','Cooking','Packing'],w:'staff'},
+    {u:'applications',s:'application',st:['Intake','Review','Approval'],w:'staff'},{u:'bikes',s:'bike',st:['Frame','Assembly','Testing'],w:'technicians'}]),H=160;
+  if(!h){
+    if(Math.random()<.5){let hr,n,c;do{hr=pick([2,4,5,8,10,16,20,32,40]);n=ri(1,6);c=H*n/hr}while(!Number.isInteger(c)||c<5);const st=pick(P.st);
+      return{q:`${st} takes ${hr} hours per ${P.s}. ${n} ${n>1?'people work':'person works'} on it, 160 hours a month each. How many ${P.u} a month can ${st.toLowerCase()} handle?`,long:1,
+        parts:[{label:'',ans:c,show:`${c} ${P.u} a month`}],steps:['Capacity = hours available ÷ hours per unit',`Hours available: ${n} × 160 = ${f(n*H)} hours a month`,`${f(n*H)} ÷ ${hr} = ${c} ${P.u} a month`],
+        check:`${c} × ${hr} hours = ${f(c*hr)} hours, the time available ✓`}}
+    let D,hr,n;do{D=pick([20,30,40,48,60,80,100,120]);hr=pick([4,8,10,16,20,32,40]);n=D*hr/H}while(!Number.isInteger(n)||n<2||n>20);
+    return{q:`Demand is ${D} ${P.u} a month. ${P.st[1]} takes ${hr} hours per ${P.s}, and each person works 160 hours a month. How many people does ${P.st[1].toLowerCase()} need?`,long:1,
+      parts:[{label:'',ans:n,show:`${n} people`}],steps:['People = hours needed ÷ hours per person',`Hours needed: ${D} × ${hr} = ${f(D*hr)} hours a month`,`${f(D*hr)} ÷ 160 = ${n} people`],
+      check:`${n} × 160 = ${f(n*H)} hours, enough for ${D} × ${hr} ✓`};
+  }
+  let hs,ns,cs,b,D;
+  for(let t=0;t<5000;t++){hs=P.st.map(()=>pick([2,4,5,8,10,16,20,32]));ns=P.st.map(()=>ri(1,5));cs=hs.map((x,i)=>H*ns[i]/x);
+    if(!cs.every(Number.isInteger))continue;const mn=Math.min(...cs);if(cs.filter(x=>x===mn).length>1||Math.max(...cs)<mn*1.3||mn<10||Math.max(...cs)>400)continue;
+    b=cs.indexOf(mn);D=mn+pick([2,4,5,6,8,10,12]);break}
+  const oth=cs.filter((_,i)=>i!==b),nx=Math.min(...oth);
+  return{q:`Each person works 160 hours a month. ${P.st.map((s,i)=>`${s}: ${hs[i]} hours per ${P.s}, ${ns[i]} ${ns[i]===1&&P.w!=='staff'?P.w.slice(0,-1):P.w}`).join('. ')}. Demand is ${D} ${P.u} a month. Can they meet it?`,long:1,
+    note:'One answer per step; within 2% counts.',
+    parts:[...P.st.map((s,i)=>({label:`${s} capacity (${P.u} a month)`,ans:cs[i],show:String(cs[i])})),MC('Which step limits output?',P.st[b],P.st.filter((_,i)=>i!==b)),
+      {label:`${P.u[0].toUpperCase()+P.u.slice(1)} short of demand each month`,ans:D-cs[b],show:String(D-cs[b])}],
+    steps:['Capacity at each step = (160 × people) ÷ hours per unit. Start from capacity, not demand',...P.st.map((s,i)=>`${s}: 160 × ${ns[i]} = ${f(H*ns[i])} ÷ ${hs[i]} = ${cs[i]}`),
+      `The slowest step sets output: ${P.st[b].toLowerCase()} at ${cs[b]}`,`Demand ${D} − ${cs[b]} = ${D-cs[b]} short a month`],
+    alt:`Fix the bottleneck first: one more person on ${P.st[b].toLowerCase()} adds ${f(H/hs[b],2)} a month, until the next-slowest step (${nx}) caps it.`,
+    check:`${cs[b]} is below the other steps (${oth.join(' and ')}), so it is the bottleneck ✓`};
+},
+incremental(h){
+  if(!h){
+    if(Math.random()<.5){let R0,g,k,nw;do{R0=pick([5e7,1e8,2e8,4e8,6e8]);g=pick([10,20,25,50]);k=pick([1.5,2]);nw=R0*(1+g/100)*k}while(sig(nw)>3);
+      const mu=R((1+g/100)*k,4),d=nw-R0;
+      return{q:`Tourism brings in ${M$(R0)} a year. Visitors grow ${g}% and each visitor's spend ${k===2?'doubles':'rises 50%'}. How much new revenue a year?`,long:1,
+        parts:[{label:'',ans:d,units:1,show:M$(d)}],steps:['Go straight to the multiplier: new = today × (1 + growth) × spend change',`${f(1+g/100,2)} × ${k} = ${f(mu,2)}× today`,
+          `Increase = (${f(mu,2)} − 1) × ${M$(R0)} = ${f(mu-1,2)} × ${M$(R0)} = ${M$(d)}`],check:`${M$(R0)} + ${M$(d)} = ${M$(nw)}, ${f(mu,2)}× today ✓`}}
+    let N,p,S,q,net;do{N=pick([1e4,2e4,4e4,5e4,1e5,2e5]);p=pick([20,30,40,50,60,80]);S=pick([20,25,40,50,60]);q=pick([20,30,40,50,60,100]);net=N*p-N*S/100*q}while(sig(net)>3||net<=0);
+    return{q:`A new plan will sell ${sh(N)} subscriptions at $${p} profit each. ${S}% of buyers would otherwise have bought our old plan, worth $${q} profit each. What is the net new profit?`,long:1,
+      parts:[{label:'',ans:net,units:1,show:M$(net)}],steps:['Count only what is truly new: new profit − profit lost from switchers',`New: ${sh(N)} × $${p} = ${M$(N*p)}`,`Switchers: ${S}% × ${sh(N)} = ${sh(N*S/100)} × $${q} = ${M$(N*S/100*q)}`,`Net: ${M$(N*p)} − ${M$(N*S/100*q)} = ${M$(net)}`],
+      check:`Cannibalization takes ${f(100*N*S/100*q/(N*p),1)}% of the gross gain; positive means the launch still adds profit ✓`};
+  }
+  let u,pr,m,np,C,net,N,tot;
+  for(let t=0;t<5000;t++){u=pick([2e4,4e4,5e4,6e4,8e4]);pr=pick([1,2,3,4]);m=pick([40,50,60]);np=u*pr*m/100;C=np*pick([.25,.5,.6,.75]);net=np-C;N=pick([500,1000,2000,2500,4000]);tot=net*N;
+    if(sig(C)>2||sig(net)>2||sig(tot)>3)continue;break}
+  return{q:`A burger chain adds donuts: ${sh(u)} a year per store at ${D2(pr)} each, ${m}% margin. Donuts eat ${M$(C)} of existing profit per store. It has ${f(N)} stores. What is the added profit a year?`,long:1,
+    note:'One answer per step; within 2% counts.',parts:[{label:'New donut profit per store',ans:np,units:1,show:M$(np)},{label:'Net added profit per store',ans:net,units:1,show:M$(net)},{label:'Total across all stores',ans:tot,units:1,show:M$(tot)}],
+    steps:['Equation: added profit = (new profit − cannibalized profit) × stores. Work on the delta, not on totals',`New profit per store: ${sh(u)} × ${D2(pr)} × ${m}% = ${M$(np)}`,`Less cannibalization: ${M$(np)} − ${M$(C)} = ${M$(net)} per store`,`× ${f(N)} stores = ${M$(tot)}`],
+    check:`${M$(net)} is ${f(100*net/np,0)}% of the new profit, so most of it is${net/np<.5?' not':''} truly new ✓`};
+},
+payback(h){
+  if(!h){let I,Rv,m,P,y;do{I=pick([1.2e7,1.8e7,2e7,2.4e7,3e7,3.6e7,4.5e7,6e7]);Rv=pick([1e7,1.5e7,2e7,2.5e7,3e7,4e7]);m=pick([20,25,30,40,50]);P=Rv*m/100;y=R(I/P,6)}
+    while(!Number.isInteger(y*2)||y<1||y>10);
+    return{q:`A project costs ${M$(I)} upfront and adds ${M$(Rv)} of revenue a year at a ${m}% margin. What is the payback period in years?`,long:1,parts:[{label:'',ans:y,rtol:.02,show:`${f(y,1)} years`}],
+      steps:['Payback = upfront investment ÷ annual profit',`Annual profit: ${m}% of ${M$(Rv)} = ${M$(P)}`,`${M$(I)} ÷ ${M$(P)} = ${f(y,1)} years`],check:`${f(y,1)} × ${M$(P)} = ${M$(I)} ✓`}}
+  let rm,oc,rt,vp,F,L,I,rv,pf,nt,y,occ;
+  for(let t=0;t<8000;t++){rm=pick([200,250,300,400,500]);oc=pick([60,75,80,90]);rt=pick([150,200,250,300,400,500]);occ=rm*oc/100;rv=occ*rt*360;vp=pick([10,15,20]);
+    F=pick([5,8,10,12,15])*1e6;L=pick([2,3,4,5,6,7])*1e6;I=pick([10,15,20,25,30,40,50,60])*1e6;pf=rv*(1-vp/100)-F;nt=pf-L;y=R(I/nt,6);
+    if(!Number.isInteger(occ)||sig(rv)>4||nt<1e6||y<.5||y>8||sig(R(y,1))>2)continue;break}
+  return{q:`A ranch could become a resort: ${rm} rooms at ${oc}% occupancy, $${rt} a night, open 360 days. Variable costs are ${vp}% of revenue; fixed costs are ${M$(F)} a year. The ranch earns ${M$(L)} a year today, which would stop. Building costs ${M$(I)}. What is the payback?`,long:1,
+    note:'One answer per step; within 2% counts.',parts:[{label:'Annual revenue',ans:rv,units:1,show:M$(rv)},{label:'Annual profit after variable and fixed costs',ans:pf,units:1,show:M$(pf)},
+      {label:'Net gain vs. today (after the lost ranch income)',ans:nt,units:1,show:M$(nt)},{label:'Payback (years)',ans:y,show:`${f(y,1)} years`}],
+    steps:['Payback = upfront cost ÷ net annual gain. Fixed costs are yearly: take them off each year, don\'t add them to the build cost',
+      `Revenue: ${rm} × ${oc}% = ${occ} rooms × $${rt} = ${M$(occ*rt)} a night; × 360 = × 36, add a zero → ${M$(rv)}`,
+      `Profit: ${M$(rv)} − ${vp}% (${M$(rv*vp/100)}) − ${M$(F)} = ${M$(pf)}`,`Lost ranch income: ${M$(pf)} − ${M$(L)} = ${M$(nt)}`,`Payback: ${M$(I)} ÷ ${M$(nt)} = ${f(y,1)} years`],
+    check:`${f(y,1)} years × ${M$(nt)} ≈ ${M$(I)} ✓`};
+},
+sizing(h){
+  if(!h){let Pp,s,fq,pr,Mk;do{Pp=pick([3.3e8,6e7,4e7,1.2e8,8e7]);s=pick([10,20,25,40,50]);fq=pick([2,4,6,12]);pr=pick([5,10,20,25,50]);Mk=Pp*s/100*fq*pr}while(sig(Mk)>3);
+    const b=Pp*s/100;
+    return{q:`${sh(Pp)} people. ${s}% are in the target group; each buys ${fq} times a year at ${D2(pr)}. What is the market size per year?`,long:1,parts:[{label:'',ans:Mk,units:1,show:M$(Mk)}],
+      steps:['Lay out the full chain first: people × % in target × purchases a year × price',`${sh(Pp)} × ${s}% = ${sh(b)} buyers`,`× ${fq} = ${sh(b*fq)} purchases a year`,`× ${D2(pr)} = ${M$(Mk)} a year`],
+      check:`Per person in the target group: ${fq} × ${D2(pr)} = ${D2(fq*pr)} a year, so ${M$(Mk)} ÷ ${sh(b)} matches ✓`}}
+  const w=pick(['air','tiers','supply']);
+  if(w==='air'){let n,hr,px,tp,vp,pl,ps,tr,vs;
+    for(let t=0;t<5000;t++){n=pick([2,3,4,5,6]);hr=pick([16,18,20]);px=pick([150,200,250]);tp=pick([40,50,60]);vp=pick([20,25,50,80]);pl=60/n*hr*365;ps=pl*px;tr=ps*tp/100;vs=tr*vp/100;
+      if(!Number.isInteger(60/n*hr))continue;break}
+    const pd=60/n*hr;
+    return{q:`A plane lands every ${n} min, ${hr} hours a day, 365 days a year, with ${px} passengers each. ${tp}% are tourists, and ${vp}% of tourists visit the theme park. How many park visitors a year?`,long:1,
+      note:'One answer per step; within 2% counts. Say the unit each time.',parts:[{label:'Planes per year',ans:pl,units:1,show:`${f(pl)} planes a year`},{label:'Passengers per year',ans:ps,units:1,show:`${sh(ps)} passengers a year`},
+        {label:'Park visitors per year',ans:vs,units:1,show:`${sh(vs)} visitors a year`}],
+      steps:[`Planes per day: 60 ÷ ${n} = ${60/n} an hour × ${hr} hours = ${f(pd)} a day`,`Per year: ${f(pd)} × 365 = ${f(pd)} × 300 + ${f(pd)} × 65 = ${f(pd*300)} + ${f(pd*65)} = ${f(pl)} planes a year`,
+        `Passengers: ${f(pl)} × ${px} = ${sh(ps)} a year`,`Tourists: ${tp}% → ${sh(tr)}; park visitors: ${vp}% → ${sh(vs)} a year`],
+      check:`Every number above is per year, not per day ✓`}}
+  if(w==='tiers'){let H,sh3,fq,pr,u,Mk;
+    for(let t=0;t<5000;t++){H=pick([1.2e8,1.3e8,1.5e8]);sh3=pick([[20,50,30],[30,40,30],[25,50,25],[20,60,20]]);fq=pick([[3,1.5,.5],[4,2,1],[2,1,.5]]);pr=pick([50,100,200]);
+      u=H*sh3.reduce((a,s,i)=>a+s/100*fq[i],0);Mk=u*pr;if(sig(u)>3||sig(Mk)>3)continue;break}
+    const T=['High income','Middle income','Low income'],us=sh3.map((s,i)=>H*s/100*fq[i]);
+    return{q:`${sh(H)} households. ${T.map((x,i)=>`${x}: ${sh3[i]}%, ${f(fq[i])} purchase${fq[i]===1?'':'s'} a year`).join('; ')}. Average price $${pr}. What is the market size?`,long:1,
+      note:'One answer per step; within 2% counts.',parts:[{label:'Purchases per year',ans:u,units:1,show:`${sh(u)} a year`},{label:'Market size per year',ans:Mk,units:1,show:M$(Mk)}],
+      steps:['Structure first: households × share in each tier × purchases a year, summed; then × price',...T.map((x,i)=>`${x}: ${sh(H)} × ${sh3[i]}% = ${sh(H*sh3[i]/100)} × ${f(fq[i])} = ${sh(us[i])}`),
+        `Total: ${us.map(sh).join(' + ')} = ${sh(u)} purchases a year`,`× $${pr} = ${M$(Mk)}`],
+      check:`${f(u/H,2)} purchases per household a year sits between ${f(Math.min(...fq))} and ${f(Math.max(...fq))} ✓`}}
+  let O,a,ad,p,A,Rv;
+  for(let t=0;t<5000;t++){O=pick([500,800,1000,1200,2000]);a=pick([20,50,100,150]);ad=pick([10,20,25,40]);p=pick([50,100,150,200]);A=O*a;Rv=A*ad/100*p;if(sig(Rv)>3)continue;break}
+  return{q:`A crop treatment sells to farms. The region has ${f(O)} orchards averaging ${a} acres. We expect ${ad}% of acres to adopt it at $${p} per acre a year. What revenue a year?`,long:1,
+    note:'One answer per step; within 2% counts.',parts:[{label:'Total acres',ans:A,units:1,show:`${f(A)} acres`},{label:'Our revenue per year',ans:Rv,units:1,show:M$(Rv)}],
+    steps:['Selling to businesses: size from the supply side (orchards × acres × $ per acre)',`Acres: ${f(O)} × ${a} = ${f(A)}`,`Adopting: ${ad}% → ${f(A*ad/100)} acres`,`× $${p} = ${M$(Rv)} a year`],
+    check:`Per orchard: ${a} × ${ad}% × $${p} = $${f(a*ad/100*p)} a year; × ${f(O)} = ${M$(Rv)} ✓`};
+},
+concept(){
+  if(Math.random()<.35){
+    let Rv,cg,sg,da,it,gp,eb,ei,et,ni;
+    for(let t=0;t<5000;t++){Rv=pick([400,500,600,800,1000,1200]);cg=Rv*pick([40,50,55,60,65])/100;sg=Rv*pick([10,12,15,20])/100;da=pick([10,20,25,30,40,50]);it=pick([5,10,15,20]);
+      gp=Rv-cg;eb=gp-sg;ei=eb-da;et=ei-it;ni=et*.75;if(et<=0||!Number.isInteger(ni)||!Number.isInteger(sg))continue;break}
+    const Q=pick([['gross profit',gp],['EBITDA',eb],['operating profit (EBIT)',ei],['net income',ni]]),vals=[gp,eb,ei,ni];
+    if(new Set(vals).size<4)return this.concept();
+    const m=v=>'$'+f(v)+'M';
+    return{q:`Revenue ${m(Rv)}, COGS ${m(cg)}, SG&A ${m(sg)}, depreciation & amortization ${m(da)}, interest ${m(it)}, tax rate 25%. What is ${Q[0]}?`,long:1,
+      parts:[MC('',m(Q[1]),vals.filter(v=>v!==Q[1]).map(m))],
+      steps:[`Gross profit = revenue − COGS = ${m(Rv)} − ${m(cg)} = ${m(gp)}`,`EBITDA = gross profit − SG&A = ${m(gp)} − ${m(sg)} = ${m(eb)}`,`Operating profit (EBIT) = EBITDA − D&A = ${m(eb)} − ${m(da)} = ${m(ei)}`,
+        `Pre-tax income = EBIT − interest = ${m(ei)} − ${m(it)} = ${m(et)}; net income = 75% of that = ${m(ni)}`],
+      check:'Each line down the P&L takes off one more layer: COGS → operating costs → D&A → interest → tax.'};
+  }
+  if(!KB.deck.length)KB.deck=shuf(KB.items.map((_,i)=>i));
+  const[q,r,wr,ex]=KB.items[KB.deck.pop()];
+  return{q,long:1,parts:[MC('',r,wr)],steps:ex};
+}
 };
 const CATS=[['round','Round & adjust','×'],['split','Break apart','×'],['zeros','Move the zeros','×÷'],['sq','Squares','x²'],
 ['frac','Fractions → decimals','÷'],['fracpct','Percent as fraction','%'],['pct','Percent chunks','%'],['growth','Growth rate','%'],
 ['share','Market share','%'],['add','Group to tens','+'],['sub','Subtract from round','−'],['be','Break-even','$'],
 ['zm','Zero drill ×','K·M','z'],['zd','Zero drill ÷','K·M','z'],['zp','Zero drill %','K·M','z'],
 ['bigdiv','Big-unit division','B÷K','c'],['perx','"Per X" rates','/1K','c'],['timeconv','Time-unit conversions','mo→yr','c'],['funnel','Funnels','→','c'],
-['perp','Perpetuity & NPV','PV','c'],['margin','Margins & target gaps','%','c'],['multi','Multipliers & discounts','×%','c'],['clv','Customer lifetime value','LTV','c']];
+['perp','Perpetuity & NPV','PV','c'],['margin','Margins & target gaps','%','c'],['multi','Multipliers & discounts','×%','c'],['clv','Customer lifetime value','LTV','c'],
+['valuation','Valuation & multiples','EV','c'],['capacity','Capacity & bottlenecks','hrs','c'],['incremental','Incremental impact','Δ','c'],['payback','Payback','yrs','c'],['sizing','Market sizing chains','TAM','c'],
+['concept','Business concepts','?','k']];
 return{G,CATS,f,R,sig};
 })();
 /*MATH-END*/
@@ -624,10 +823,10 @@ const sec=ms=>(ms/1000).toFixed(1)+'s';
 function home(){
   $('len').innerHTML=[10,20,40].map(n=>`<button data-n="${n}" aria-pressed="${S.len==n}">${n}</button>`).join('');
   $('cats').innerHTML=CATS.filter(c=>c[3]!=='z').map(([id,nm,ic])=>`<button class="chip" data-c="${id}" aria-pressed="${S.on[id]}"><i>${ic}</i>${nm}</button>`).join('');
-  const zm=S.mode==='zeros',cm=S.mode==='case';
-  $('mode').innerHTML=[['methods','All methods'],['zeros','Zero drill'],['case','Case math']].map(([m,t])=>`<button data-m="${m}" aria-pressed="${(S.mode||'methods')===m}">${t}</button>`).join('');
-  $('mdesc').textContent=zm?'Simple numbers, big units. Split number from unit, combine the units (K × K = M), then move up or down a unit. Answer with the K / M / B keys.':cm?'The 8 case-math types: big-unit division, per-X rates, time units, funnels, perpetuity and NPV, margins, multipliers, CLV. About 70% one-to-two moves, 30% multi-step chains; within 2% counts on multi-step.':'Every method below, mixed.';
-  $('catsec').hidden=zm||cm;
+  const zm=S.mode==='zeros',cm=S.mode==='case',kc=S.mode==='concepts';
+  $('mode').innerHTML=[['methods','All methods'],['zeros','Zero drill'],['case','Case math'],['concepts','Concepts']].map(([m,t])=>`<button data-m="${m}" aria-pressed="${(S.mode||'methods')===m}">${t}</button>`).join('');
+  $('mdesc').textContent=zm?'Simple numbers, big units. Split number from unit, combine the units (K × K = M), then move up or down a unit. Answer with the K / M / B keys.':kc?'Multiple choice on business concepts: gross profit vs. EBITDA vs. EBIT vs. net income, NPV, IRR, payback, margins, valuation, CLV, capacity and more, plus quick P&L questions.':cm?'Case-math types built from your casebook misses: valuation, capacity, incremental impact, payback, sizing chains, funnels, NPV, margins, time units and more. About 70% one-to-two moves, 30% multi-step chains; within 2% counts on multi-step.':'Every method below, mixed.';
+  $('catsec').hidden=zm||cm||kc;
   $('weak').setAttribute('aria-pressed',!!S.weak);
   let N=0,C=0;
   $('rec').innerHTML=CATS.map(([id,nm])=>{const s=S.stats[id];if(!s||!s.n)return`<tr><td>${nm}</td><td>–</td><td>–</td><td>–</td></tr>`;
@@ -646,17 +845,19 @@ $('reset').onclick=e=>{if(e.target.dataset.arm){S.stats={};save();delete e.targe
 let run,cur,buf='',t0=0,revealed=false,last='',pi=0,res=[],tsel=null;
 const GROUP=Object.fromEntries(CATS.map(c=>[c[0],c[3]||'']));
 function choose(){
-  const z=S.mode==='zeros',cm=S.mode==='case';let pool,hard=false;
+  const z=S.mode==='zeros',cm=S.mode==='case',kc=S.mode==='concepts';let pool,hard=false;
+  const HARD=['funnel','perp','margin','valuation','capacity','incremental','payback','sizing'];
   if(z)pool=CATS.filter(c=>c[3]==='z').map(c=>c[0]);
-  else if(cm){hard=Math.random()<.3;pool=hard?['funnel','perp','margin']:['bigdiv','perx','timeconv','perp','margin','multi','clv']}
+  else if(kc)pool=['concept'];
+  else if(cm){hard=Math.random()<.3;pool=hard?HARD:CATS.filter(c=>c[3]==='c'&&c[0]!=='funnel').map(c=>c[0])}
   else pool=CATS.filter(c=>c[3]!=='z'&&S.on[c[0]]).map(c=>c[0]);
   if(pool.length>1)pool=pool.filter(c=>c!==last);
-  const W={bigdiv:3,timeconv:3,funnel:3,perp:2};
-  const w=pool.map(id=>{if(!S.weak)return 1;const b=W[id]||1,s=S.stats[id];if(!s||s.n<3)return 2*b;
+  const W=cm?{timeconv:3,funnel:3,valuation:3,capacity:3,incremental:3,sizing:3,bigdiv:2,perp:2,margin:2,payback:2}:{bigdiv:3,timeconv:3,funnel:3,perp:2};
+  const w=pool.map(id=>{if(!S.weak)return cm?(W[id]||1):1;const b=W[id]||1,s=S.stats[id];if(!s||s.n<3)return 2*b;
     return b*(1+5*(1-s.c/s.n)+(s.t/s.n>(GROUP[id]==='c'?45000:12000)?1.5:0))});
   let x=Math.random()*w.reduce((a,b)=>a+b,0),id=pool[pool.length-1];
   for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0){id=pool[i];break}}
-  if(!cm)hard=['perp','margin'].includes(id)&&Math.random()<.3;
+  if(!cm)hard=HARD.includes(id)&&Math.random()<.3;
   if(id==='funnel')hard=true;
   return[id,hard];
 }
