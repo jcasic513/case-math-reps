@@ -65,7 +65,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .top{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
 .ib{width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:18px;flex:none;color:var(--mute)}
 @media(hover:hover){.ib:hover{border-color:var(--cb);color:var(--ink)}}
-#prog{flex:1;text-align:center;color:var(--mute);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+#prog,#bprog{flex:1;text-align:center;color:var(--mute);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
 .bar{height:4px;background:var(--cb2);margin:0 16px;border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--navy);border-radius:2px;transition:width .3s var(--ease)}
 .qa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 20px;text-align:center;min-height:150px}
@@ -104,6 +104,31 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 @media(hover:hover){.mc button:hover{border-color:var(--cb)}}
 .chk{background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px}.chk b{color:var(--navy)}
 #mode{display:grid;grid-template-columns:1fr 1fr}
+.sect{padding:14px 20px 0}.sect button{flex:1}
+.opts{display:grid;gap:10px}
+.opt{display:block;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:44px}
+.opt b{display:block;font-size:17px;font-weight:600;color:var(--navy)}.opt span{color:var(--mute);font-size:14px}
+@media(hover:hover){.opt:hover{border-color:var(--cb);transform:translateY(-1px)}}
+#bhome .hero,#bdone .hero{padding:24px 20px 20px;border-bottom:1px solid var(--line)}
+#bhome h1{font-size:34px}#bhome .hero p{margin:10px 0 0;color:var(--mute)}
+#bdone .big{font-weight:600;font-size:clamp(52px,16vw,76px);line-height:1;letter-spacing:-.045em}#bdone .hero p{color:var(--mute);margin:10px 0 0}
+#bdrill{display:flex;flex-direction:column;height:100dvh}
+#bdrill .qa{flex:1;overflow-y:auto;justify-content:flex-start;padding-top:20px}
+#bq{font-size:clamp(20px,5.6vw,24px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:30ch}
+.src{font-size:13px;color:var(--navy);background:var(--cb2);border-radius:20px;padding:2px 10px;margin-bottom:12px}
+.ring{--p:100%;width:132px;height:132px;border-radius:50%;margin:22px auto 8px;display:grid;place-items:center;background:conic-gradient(var(--navy) var(--p),var(--cb2) 0)}
+.ring span{width:108px;height:108px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:40px;font-weight:600;font-variant-numeric:tabular-nums}
+#btime .next{max-width:320px}
+#brev{overflow:auto;padding:4px 18px 18px;border-top:1px solid var(--line);background:var(--bg);max-height:68dvh}
+.bks{display:grid;gap:10px;margin:10px 0 4px}
+.bk{background:var(--soft);border-radius:12px;padding:10px 14px}.bk b{color:var(--navy)}.bk ul{margin:6px 0 0;padding-left:20px}.bk li{margin:3px 0}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grade button{min-height:52px;border-radius:12px;font-weight:600;border:1px solid var(--line)}
+.grade .g{background:var(--okbg);color:var(--ok)}.grade .p{background:var(--cb2);color:var(--navy)}.grade .m{background:var(--badbg);color:var(--bad)}
+.gh{font-size:19px;margin:22px 0 10px;letter-spacing:-.02em}.gh:first-child{margin-top:4px}
+.card{padding:12px 14px}.card summary{display:block}.card summary b{display:block;font-size:16px}.card summary span{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.seen{font-size:14px;color:var(--mute);margin:10px 0 0}
+#bmc button span b{font-weight:500}
 .mdesc{color:var(--mute);font-size:14px;margin:8px 0 0}
 .pad .w2{grid-column:span 2}.pad .fn{font-size:16px;font-weight:500;color:var(--mute)}
 .pad .sub{background:var(--cb);border-color:var(--cb);color:var(--ink);font-weight:600}
@@ -137,6 +162,7 @@ summary span{color:var(--mute);font-weight:400}
 <body>
 
 <main id="home" class="wrap">
+  <div class="seg sect" id="sect1"></div>
   <div class="hero">
     <h1>Case Math Reps</h1>
     <p>Mental math drills built on the MCA casing math tricks. Every answer comes with the fastest way to do it in your head.</p>
@@ -201,6 +227,53 @@ summary span{color:var(--mute);font-weight:400}
   </div>
   <div class="sec"><div class="lab">Review misses</div><div id="miss"></div></div>
   <div class="row"><button id="home2">Home</button><button class="p" id="again">Go again</button></div>
+</main>
+
+<main id="bhome" class="wrap" hidden>
+  <div class="seg sect" id="sect2"></div>
+  <div class="hero">
+    <h1>Brainstorm</h1>
+    <p>Back-pocket structures for brainstorm questions: name two buckets, then give 3 specific ideas in each. Kept separate from the math drills.</p>
+  </div>
+  <div class="sec opts">
+    <button class="opt" id="blibb"><b>Structure library</b><span>15 structures by question type, with buckets, sample ideas and when to use each</span></button>
+    <button class="opt" id="bpick"><b>Pick the structure</b><span>10 brainstorm questions from your cases. Choose the best structure, then see a model answer</span></button>
+    <button class="opt" id="btimed"><b>Timed brainstorm</b><span>60 seconds to say your buckets and ideas out loud, then compare and grade yourself</span></button>
+  </div>
+  <div class="sec">
+    <div class="lab">Your record <small id="btot"></small></div>
+    <table><thead><tr><th>Structure</th><th>Picked right</th><th>Timed</th></tr></thead><tbody id="brec"></tbody></table>
+  </div>
+  <div class="foot">Timed = got it, with partly counted as half. <button class="link" id="breset">Reset brainstorm record</button></div>
+</main>
+
+<main id="blib" class="wrap" hidden>
+  <div class="top"><button class="ib" id="blback" aria-label="Back">←</button><div id="prog">Structure library</div><span class="ib" style="visibility:hidden"></span></div>
+  <div class="sec" id="blist"></div>
+  <div class="foot">Rule of thumb: two named buckets (three only for journey, value chain and reduce / avoid / remove), 3 distinct ideas each, said as how, not just what.</div>
+</main>
+
+<main id="bdrill" class="wrap" hidden>
+  <div class="top">
+    <button class="ib" id="bquit" aria-label="End set">✕</button>
+    <div id="bprog">1 of 10</div>
+    <button class="ib" id="bskip" aria-label="Skip and show answer">»</button>
+  </div>
+  <div class="bar"><i id="bbarf" style="width:0"></i></div>
+  <div class="qa top">
+    <div id="bsrc" class="src"></div>
+    <div id="bq"></div>
+    <div id="bhint" class="mdesc"></div>
+    <div id="btime" hidden><div class="ring" id="bring"><span id="bsec">60</span></div><button class="next" id="bnow">Reveal model answer</button></div>
+  </div>
+  <div class="mc" id="bmc" hidden></div>
+  <div id="brev" hidden></div>
+</main>
+
+<main id="bdone" class="wrap" hidden>
+  <div class="hero"><div class="big" id="bscore"></div><p id="bsum"></p></div>
+  <div class="sec"><div class="lab">Review</div><div id="bmiss"></div></div>
+  <div class="row"><button id="bhome2">Home</button><button class="p" id="bagain">Go again</button></div>
 </main>
 
 <script>
@@ -809,15 +882,15 @@ const CATS=[['round','Round & adjust','×'],['split','Break apart','×'],['zeros
 ['perp','Perpetuity & NPV','PV','c'],['margin','Margins & target gaps','%','c'],['multi','Multipliers & discounts','×%','c'],['clv','Customer lifetime value','LTV','c'],
 ['valuation','Valuation & multiples','EV','c'],['capacity','Capacity & bottlenecks','hrs','c'],['incremental','Incremental impact','Δ','c'],['payback','Payback','yrs','c'],['sizing','Market sizing chains','TAM','c'],
 ['concept','Business concepts','?','k']];
-return{G,CATS,f,R,sig};
+return{G,CATS,f,R,sig,shuf};
 })();
 /*MATH-END*/
 {
-const{G,CATS,f}=MATH,$=id=>document.getElementById(id),NAME=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const{G,CATS,f,shuf}=MATH,$=id=>document.getElementById(id),NAME=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 let S;try{S=JSON.parse(localStorage.getItem('cmr1'))||{}}catch(e){S={}}
 S.stats=S.stats||{};S.len=S.len||20;S.on=S.on||{};for(const[c]of CATS)if(S.on[c]===undefined)S.on[c]=true;
 const save=()=>{try{localStorage.setItem('cmr1',JSON.stringify(S))}catch(e){}};
-const show=id=>{for(const s of['home','drill','done'])$(s).hidden=s!==id;window.scrollTo(0,0)};
+const show=id=>{for(const s of['home','drill','done','bhome','blib','bdrill','bdone'])$(s).hidden=s!==id;window.scrollTo(0,0)};
 const sec=ms=>(ms/1000).toFixed(1)+'s';
 
 function home(){
@@ -832,6 +905,7 @@ function home(){
   $('rec').innerHTML=CATS.map(([id,nm])=>{const s=S.stats[id];if(!s||!s.n)return`<tr><td>${nm}</td><td>–</td><td>–</td><td>–</td></tr>`;
     N+=s.n;C+=s.c;const acc=Math.round(100*s.c/s.n);return`<tr><td>${nm}</td><td>${s.n}</td><td class="${acc<70?'low':''}">${acc}%</td><td>${sec(s.t/s.n)}</td></tr>`}).join('');
   $('tot').textContent=N?`${N} reps · ${Math.round(100*C/N)}% right`:'No reps yet';
+  S.sect='math';$('sect1').innerHTML=sectHTML('math');
   $('reset').textContent='Reset record';show('home');
 }
 $('mode').onclick=e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.m;save();home()}};
@@ -959,7 +1033,213 @@ document.addEventListener('keydown',e=>{
   if(/^\d$/.test(k)||k==='.')key(k);else if(/^[kmbt]$/i.test(k)&&p&&p.units)key(k.toUpperCase());else if(k==='-')key('-');else if(k==='Backspace')key('BS');
   else if(k==='Enter'){e.preventDefault();key('E')}else if(k==='Escape')$('quit').click();else return;
 });
-home();
+const BS={
+types:[['why','Why is X happening?'],['grow','How do we grow or improve it?'],['where','Where is it breaking?'],['reach','How do we reach people?'],['cut','How do we cut something?'],['risk','What could go wrong?'],['measure','How would you measure it?']],
+structs:[
+ {id:'ie',t:'why',name:'Internal vs. external',when:'Root causes: why sales fell, why customers don\'t buy both products, why a metric moved.',
+  b:[['Internal (things we control)',['Process or quality breakdowns','Sales team incentives or training','Pricing or product changes we made']],['External (the market)',['Competitor moves','Customer needs shifting','Regulation or the economy']]],
+  tip:'The default, so don\'t overuse it. If the prompt already gives you buckets, use those instead.'},
+ {id:'job',t:'why',name:'On the job vs. outside the job',when:'Why people leave, disengage or underperform: staff turnover, volunteer drop-off, member churn.',
+  b:[['On the job',['Workload and burnout','Manager and team relationships','Pay and career growth']],['Outside the job',['Competitors poaching with better offers','A hot job market in the sector','Life changes: relocation, family']]],
+  tip:'Cleaner than before / during / after for people questions; nothing gets forced.'},
+ {id:'sd',t:'why',name:'Supply vs. demand',when:'Why a market or segment is small or large, why prices moved, why there is a shortage.',
+  b:[['Supply side',['Few suppliers or makers serve it','High cost to serve or produce','Limited capacity or distribution']],['Demand side',['Weak value proposition for buyers','Buyers trade up or down instead','Substitutes meet the need']]],
+  tip:'Use it whenever the question is about a market, not one company.'},
+ {id:'rc',t:'grow',name:'Grow revenue vs. cut costs',when:'Profit, EBITDA or valuation questions: how to improve the bottom line.',
+  b:[['Grow revenue',['Raise price or add premium tiers','Sell more to current customers','New products, channels or customers']],['Cut costs',['Fixed costs: rent, overhead, G&A','Variable costs: materials, labor per unit','Outsource or automate']]],
+  tip:'If margins are already high, say so and weight the revenue side; it is a revenue problem.'},
+ {id:'pv',t:'grow',name:'Price vs. volume',when:'How to grow revenue for a product, store or attraction.',
+  b:[['Price',['Premium tiers or a VIP option','Cut discounting','Shift the mix to higher-priced items']],['Volume',['More customers: new segments, places, channels','More visits or purchases per customer','More capacity: hours, seats, throughput']]],
+  tip:'Revenue = price × volume, so it is MECE by construction.'},
+ {id:'ne',t:'grow',name:'Existing vs. new customers',when:'Growing members, users, donors or sales accounts.',
+  b:[['Existing customers',['Cross-sell and upsell','Retention: loyalty perks, fix churn reasons','Referrals from happy customers']],['New customers',['New segments or geographies','New channels or partners','Trials and introductory offers']]],
+  tip:'Existing customers are usually cheaper to grow; say that out loud.'},
+ {id:'jr',t:'where',name:'Customer journey: before / during / after',when:'Customer satisfaction, churn, complaints, wait times: where the experience breaks.',
+  b:[['Before (awareness to purchase)',['Unclear options or information','Booking, waiting or sign-up friction','Price or expectations set wrong']],['During (the purchase or use)',['Staff interaction and service','Product quality and fit','Speed of the process']],['After (delivery and follow-up)',['Delivery time vs. what was promised','Returns, fixes and aftercare','Follow-up and loyalty']]],
+  tip:'This is the one Ashwin used on Nutters: it surfaces delivery time on its own.'},
+ {id:'vc',t:'where',name:'Value chain: source → make → sell → serve',when:'Where costs or problems sit inside an operation.',
+  b:[['Source and make',['Input prices, tariffs, suppliers','Plant labor, energy, scrap','Capacity and bottlenecks']],['Sell and serve',['Logistics and shipping','Sales and marketing cost','Service and returns']]],
+  tip:'Walk the chain in order; it keeps you from skipping a step.'},
+ {id:'pd',t:'reach',name:'Physical vs. digital',when:'How to publicize, recruit, sell or reach people.',
+  b:[['Physical',['Events, fairs, campus recruiting','Partnerships and on-site presence','Competitions or demos']],['Digital',['Social media ads and influencers','Referrals and your own website','Search and AI-engine optimization']]],
+  tip:'Better than find vs. attract for "how do we publicize", per your Airline Co. case.'},
+ {id:'fa',t:'reach',name:'Find vs. attract',when:'Why you can\'t hire or win people: getting in front of them vs. giving them a reason to say yes.',
+  b:[['Find (get in front of them)',['Where the target people already are','Referral networks','Targeted outreach']],['Attract (reasons to say yes)',['Pay and benefits','Mission, brand and culture','Flexibility and growth']]],
+  tip:'Use it when the problem is conversion (they see us but say no); use physical vs. digital for reach.'},
+ {id:'rar',t:'cut',name:'Reduce / avoid / remove',when:'Cutting emissions, waste or harm.',
+  b:[['Reduce',['Use less energy or material per unit','Efficiency upgrades','Less waste in the process']],['Avoid',['Switch to clean energy or inputs','Require greener suppliers','Electrify transport']],['Remove',['Carbon capture','Offsets or credits','Recycling and take-back']]],
+  tip:'Your Green Chips feedback: stronger than power for manufacturing vs. R&D.'},
+ {id:'fv',t:'cut',name:'Fixed vs. variable costs',when:'How to cut costs in a business.',
+  b:[['Fixed',['Rent and leases','Overhead and G&A headcount','Under-used assets']],['Variable',['Materials and supplier prices','Labor per unit','Fuel, energy, shipping']]],
+  tip:'Then size each line: go after the biggest one first.'},
+ {id:'risk',t:'risk',name:'Operational vs. market risks',when:'What could go wrong with a decision, launch or deal.',
+  b:[['Operational (inside)',['Execution and capability gaps','Quality or service slipping','Cost overruns']],['Market (outside)',['Customers don\'t adopt or switch','Competitors respond','Regulation or partner pushback']]],
+  tip:'Put the risks in the recommendation too, with the biggest first.'},
+ {id:'st',t:'risk',name:'Short term vs. long term',when:'How to respond to a threat, or how to sequence a fix.',
+  b:[['Short term (quick wins)',['Promotions or service fixes','Communicate with customers','Stop the bleeding: biggest single issue']],['Long term (structural)',['Product or format changes','Capabilities, systems, people','Repositioning the brand']]],
+  tip:'Good when the interviewer asks "what should they do now?"'},
+ {id:'qq',t:'measure',name:'Quantitative vs. qualitative',when:'How would you measure satisfaction, success, impact or trust?',
+  b:[['Quantitative',['Survey scores (NPS, ratings)','Behavior: repeat rate, churn, referrals','Operational: complaints, delivery time vs. promise']],['Qualitative',['Customer interviews and focus groups','Reviews and social media','Frontline staff feedback']]],
+  tip:'Add "and which feedback is valid?" Not every complaint deserves action (e.g., price at a premium brand).'}
+],
+prompts:[
+ {q:'The website team went remote and resignations are at an all-time high. Why?',src:'Airline Co. (McKinsey)',s:'job',w:['jr','pd','rar'],
+  b:[['On the job',['Constant site errors mean late-night fixes and burnout','Remote work cut team ties and mentoring','Little career growth for tech staff at an airline']],['Outside the job',['AI startups are poaching with higher pay','Hot tech market: easy to switch','Remote work lets them join firms anywhere']]],
+  why:'It is a people question. Before / during / after felt forced when Ashwin used it; on the job vs. outside it splits cleanly.'},
+ {q:'LinkedIn and trade magazines no longer work. How can the airline publicize tech job openings?',src:'Airline Co. (McKinsey)',s:'pd',w:['fa','rc','fv'],
+  b:[['Physical',['Campus recruiting at strong tech schools','Hackathons with an internship as the prize','Tech meetups and conferences']],['Digital',['Employee referral posts on LinkedIn and X','Targeted social ads and tech influencers','Careers page plus AI-engine optimization']]],
+  why:'The question is reach. Find vs. attract drifts into pay and perks, which answers why join, not how to publicize.'},
+ {q:'How would you measure customer satisfaction at a luxury tailor?',src:'Nutters of Savile Row (Tuck)',s:'qq',w:['jr','pv','vc'],
+  b:[['Quantitative',['Satisfaction score after each fitting','Repeat orders and referrals','Delivery time vs. the date promised']],['Qualitative',['Short interviews with recent clients','Online reviews and press','What tailors hear at fittings']]],
+  why:'A "how would you measure" question wants metrics vs. voice of the customer.'},
+ {q:'Complaints at a luxury tailor have risen for two months. What could be driving them?',src:'Nutters of Savile Row (Tuck)',s:'jr',w:['ie','sd','fv'],
+  b:[['Before',['Unclear difference between product lines','Long waits for a first appointment','Expectations set too high on timing']],['During',['Rushed measuring and fittings','Fabric or quality slips','Staff stretched thin']],['After',['Suits arrive later than promised','Alterations needed after delivery','No follow-up after the sale']]],
+  why:'Walking the journey surfaces delivery time on its own; product vs. service missed it.'},
+ {q:'Why is the mid-market furniture segment so small?',src:'Fast Fashion Furniture',s:'sd',w:['ie','pd','st'],
+  b:[['Supply',['Few makers target the middle','Retailers focus on budget or premium','Mid-tier is costly to stock in variety']],['Demand',['Weak value proposition: not cheap, not special','Shoppers trade down to budget or up to premium','Second-hand and rental fill the gap']]],
+  why:'It is a market question, so look at both who sells and who buys.'},
+ {q:'How could a chipmaker cut its carbon emissions by 2040?',src:'Green Chips, Clean Chips',s:'rar',w:['ie','vc','pv'],
+  b:[['Reduce',['More efficient fab equipment','Fewer process gases per wafer']],['Avoid',['Buy renewable or nuclear power','Electric trucks for transport','Require green-certified suppliers']],['Remove',['Carbon capture at plants','Credits for what is left']]],
+  why:'Reduce / avoid / remove covers every lever without overlap.'},
+ {q:'How could the new owner raise the baseball team\'s valuation?',src:'Fighting Phillies',s:'rc',w:['jr','pd','qq'],
+  b:[['Grow revenue',['Grow merchandise and online sales','Premium seating and dynamic ticket prices','Bigger sponsorship and media deals']],['Cut costs',['Cut advertising that costs what it brings in','Renegotiate stadium and vendor contracts','Outsource concessions for a revenue share']]],
+  why:'Value follows profit, so it is a profit question: revenue up, costs down.'},
+ {q:'How could a ticketing company lift EBITDA to hit a 50% growth target?',src:'Entertainment Co.',s:'rc',w:['ie','jr','job'],
+  b:[['Grow revenue',['Tiered premium services (near-zero cost)','AI dynamic pricing','Bundles with venues and travel']],['Cut costs',['Outsource ticket delivery','Automate customer service','Cut duplicate data systems']]],
+  why:'Your feedback: for profit cases use revenue vs. costs, not internal vs. external. With high margins, lead with revenue.'},
+ {q:'Only 3 of our top 25 customers buy both of our packaging products. Why?',src:'Circle Bubble',s:'ie',w:['pd','rar','st'],
+  b:[['Internal',['Sales teams don\'t share leads across products','Reps are trained on one product only','No bundled price or account plan']],['External',['Customers don\'t know we make both','Different buyers or sites buy each product','Some customers don\'t need the second product']]],
+  why:'A root-cause question about our own selling: internal vs. external fits.'},
+ {q:'What could go wrong if the mall switches to store-validated parking?',src:'California Parking Lot',s:'risk',w:['jr','pv','sd'],
+  b:[['Operational',['Low-margin stores can\'t afford to validate','Validation abuse or fraud','Admin burden for stores and the lot']],['Market',['Stores push back or leave','Shoppers park elsewhere if rules confuse them','Nearby malls offer free parking']]],
+  why:'A "what could go wrong" question: split inside vs. outside risks.'},
+ {q:'How could a gym chain win more members?',src:'Premier Fitness',s:'ne',w:['vc','rar','qq'],
+  b:[['Existing members',['Referral rewards','More of the popular classes (cycling, HIIT)','Trainer incentives to keep members']],['New members',['Corporate partnerships with trial months','Listing on class-booking apps','Studios with all four popular classes in new areas']]],
+  why:'Growing a member base: keep and expand current members, then win new ones.'},
+ {q:'How could a burger chain grow sales per store?',src:'Great Burger',s:'pv',w:['ie','job','rar'],
+  b:[['Price',['Premium limited-time items','Combo pricing that lifts the average check','Delivery and convenience fees']],['Volume',['New dayparts: breakfast and donuts','Delivery apps','A loyalty program to drive frequency']]],
+  why:'Sales per store = price × number of orders.'},
+ {q:'How could a theme park make the most of its new dinosaur attraction?',src:'Amazonian Dinosaur',s:'pv',w:['jr','fv','job'],
+  b:[['Price',['Higher entry price','Tiered up-close area at $100+','VIP and photo packages']],['Volume',['Longer hours to lift capacity','Packages with airlines and hotels','Timed entry to fit more visitors']]],
+  why:'Demand will exceed capacity, so price is the bigger lever; say that.'},
+ {q:'An automaker\'s costs keep rising despite cost cuts. Where could they come from?',src:'Shifting Gears',s:'vc',w:['ne','pd','qq'],
+  b:[['Source and make',['Imported materials and tariffs','Supplier price hikes','Plant labor and energy']],['Sell and serve',['Shipping and logistics','Dealer incentives','Warranty and recall costs']]],
+  why:'Walking the value chain points straight to imported materials and tariffs.'},
+ {q:'How could a news network rebuild viewer trust?',src:'NewsCo',s:'st',w:['pd','fv','sd'],
+  b:[['Short term',['Visible corrections and fact-check labels','Balance guests on opinion shows','Explain the newsroom\'s standards on air']],['Long term',['Shift airtime toward trusted formats','Invest in original reporting','An independent standards board']]],
+  why:'Trust takes time; separate quick signals from structural change.'},
+ {q:'What are the risks of using contract sales reps for a new drug?',src:'Shermer Pharma',s:'risk',w:['ne','rar','jr'],
+  b:[['Operational',['Contract reps know the drug less well','Less control over the message','Compliance and training gaps']],['Market',['Insurers limit coverage','Pricing backlash','Competitors outspend us with their own reps']]],
+  why:'Risks of a decision: inside (execution) vs. outside (market).'},
+ {q:'How could a low-cost airline cut operating costs without touching maintenance?',src:'Sardine Airlines',s:'fv',w:['ne','jr','qq'],
+  b:[['Fixed',['Renegotiate airport rent and leases','Consolidate customer service centers','Fly planes more hours a day']],['Variable',['Fuel-efficient routes and hedging','Cheaper airports and landing fees','Fewer complaints by reversing the 12-inch seats']]],
+  why:'A cost question: split fixed vs. variable, then size the biggest lines.'},
+ {q:'How could a building-products company lower its G&A costs?',src:'Windows Co.',s:'ie',w:['pv','pd','job'],
+  b:[['Internal (do it ourselves)',['Cut layers of management','Automate billing and reporting','Shared services across units']],['External (use outsiders)',['Outsource payroll and IT','Renegotiate vendor contracts','Offshore back-office work']]],
+  why:'Here internal vs. external means do it ourselves vs. use outside help; your answer in the case.'},
+ {q:'A software company\'s customers churn after a year. What could be causing it?',src:'Common prompt',s:'jr',w:['sd','pd','fv'],
+  b:[['Before',['Sold on features we don\'t deliver','Wrong customers signed up']],['During',['Hard onboarding','Low use of key features','Slow support']],['After',['Renewal price jump','No check-in before renewal','A competitor\'s cheaper offer']]],
+  why:'Churn is a journey problem: find the step where customers lose value.'},
+ {q:'A regional grocer\'s profit is falling. What could be behind it?',src:'Common prompt',s:'rc',w:['pd','job','qq'],
+  b:[['Revenue side',['Fewer shoppers (discounters nearby)','Smaller baskets','More promotions cutting price']],['Cost side',['Higher wages','Food and freight inflation','More waste and theft']]],
+  why:'Profit = revenue − costs: check which side moved first.'},
+ {q:'A coffee chain\'s new competitor opened next door. How should it respond?',src:'Common prompt',s:'st',w:['vc','rar','qq'],
+  b:[['Short term',['Loyalty perks for regulars','Faster service at peak hours','Targeted promotions']],['Long term',['Refresh the store and menu','Mobile ordering','Rethink locations']]],
+  why:'"How should it respond" asks for sequencing: now vs. later.'},
+ {q:'How could a hospital cut emergency-room wait times?',src:'Common prompt',s:'jr',w:['pv','pd','ne'],
+  b:[['Before',['Online check-in and triage','Send non-urgent cases to urgent care']],['During',['Staff to match peak hours','Faster test results']],['After',['Quicker discharge','Free beds sooner']]],
+  why:'Waits build up at steps along the patient\'s path.'},
+ {q:'A nonprofit needs to fund a new program. How could it raise money?',src:'Common prompt',s:'ne',w:['fv','vc','job'],
+  b:[['Existing donors',['Ask top donors to sponsor the program','Turn one-off givers into monthly givers','Matching gifts from donors\' employers']],['New donors',['Foundation and government grants','Corporate partners','Online campaigns and events']]],
+  why:'Fundraising is customer growth: current donors first, then new ones.'},
+ {q:'How could a manufacturer cut plastic waste?',src:'Common prompt',s:'rar',w:['ne','qq','job'],
+  b:[['Reduce',['Thinner or less packaging','Less scrap on the line']],['Avoid',['Switch to paper or reusable packaging','Choose suppliers with recycled inputs']],['Remove',['Take-back programs','Partner with recyclers']]],
+  why:'Same three moves as emissions work.'},
+ {q:'What are the biggest risks of entering a new country?',src:'Common prompt',s:'risk',w:['pv','jr','fv'],
+  b:[['Operational',['No local team or supply chain','Costs run over plan','Product needs changes']],['Market',['Local competitors respond','Customers don\'t adopt','Regulation, currency, politics']]],
+  why:'Inside (can we execute?) vs. outside (will the market cooperate?).'},
+ {q:'How would you measure the impact of a youth mentoring program?',src:'Curling and Careers',s:'qq',w:['rc','pd','vc'],
+  b:[['Quantitative',['Students served per mentor','Graduation and job-placement rates','Attendance over time']],['Qualitative',['Student and parent interviews','Mentor feedback','Stories from schools']]],
+  why:'Impact = numbers you can track plus what people tell you.'}
+]};
+const SID=Object.fromEntries(BS.structs.map(x=>[x.id,x])),TYP=Object.fromEntries(BS.types);
+S.bst=S.bst||{pick:{},timed:{}};
+const bkHTML=b=>`<div class="bks">${b.map(([n,ids])=>`<div class="bk"><b>${n}</b><ul>${ids.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`;
+const sectHTML=on=>`<button data-x="math" aria-pressed="${on==='math'}">Math</button><button data-x="bs" aria-pressed="${on==='bs'}">Brainstorm</button>`;
+function bhome(){
+  S.sect='bs';save();$('sect2').innerHTML=sectHTML('bs');
+  const P=S.bst.pick,T=S.bst.timed;let n=0;
+  $('brec').innerHTML=BS.structs.map(x=>{const p=P[x.id],t=T[x.id];if(p)n+=p.n;if(t)n+=t.n;
+    const pc=p&&p.n?Math.round(100*p.c/p.n):null,tg=t&&t.n?Math.round(100*(t.g+.5*t.p)/t.n):null;
+    return`<tr><td>${x.name}</td><td class="${pc!==null&&pc<70?'low':''}">${pc===null?'–':pc+'%'}</td><td class="${tg!==null&&tg<70?'low':''}">${tg===null?'–':tg+'%'}</td></tr>`}).join('');
+  $('btot').textContent=n?`${n} reps`:'No reps yet';$('breset').textContent='Reset brainstorm record';show('bhome');
+}
+function blib(){
+  $('blist').innerHTML=BS.types.map(([t,lab])=>{const xs=BS.structs.filter(x=>x.t===t);if(!xs.length)return'';
+    return`<h2 class="gh">${lab}</h2>`+xs.map(x=>{const pr=BS.prompts.filter(p=>p.s===x.id);
+      return`<details class="card"><summary><b>${x.name}</b><span>${x.when}</span></summary>${bkHTML(x.b)}<p class="chk"><b>Tip:</b> ${x.tip}</p>${pr.length?`<p class="seen"><b>Practice prompts:</b> ${pr.map(p=>p.q).join(' · ')}</p>`:''}</details>`}).join('')}).join('');
+  show('blib');
+}
+let brun,bcur,btimer=null,bleft=0,brev=false,bt0=0;
+function bstart(mode){
+  const deck=shuf(BS.prompts.map((_,i)=>i));
+  if(S.weak){const sc=i=>{const p=BS.prompts[i],st=(mode==='pick'?S.bst.pick:S.bst.timed)[p.s];if(!st||!st.n)return 1;return mode==='pick'?1-st.c/st.n:1-(st.g+.5*st.p)/st.n};deck.sort((a,b)=>sc(b)-sc(a)+(Math.random()-.5)*.6)}
+  brun={mode,n:Math.min(10,deck.length),i:0,ok:0,log:[],deck};show('bdrill');bnext();
+}
+function bnext(){
+  clearInterval(btimer);if(brun.i>=brun.n)return bdone();
+  bcur=BS.prompts[brun.deck[brun.i]];brun.i++;brev=false;bt0=performance.now();
+  $('bprog').textContent=`${brun.i} of ${brun.n}`;$('bbarf').style.width=(100*(brun.i-1)/brun.n)+'%';
+  $('bq').textContent=bcur.q;$('bsrc').textContent=bcur.src;$('brev').hidden=true;
+  $('bhint').textContent=brun.mode==='pick'?'Which structure fits best?':'Say your two buckets and 3 ideas each, out loud.';
+  if(brun.mode==='pick'){$('btime').hidden=true;const ch=shuf([bcur.s,...bcur.w]);bcur.ch=ch;const m=$('bmc');m.hidden=false;
+    m.innerHTML=ch.map((id,i)=>`<button data-i="${i}"><i>${i+1}</i><span><b>${SID[id].name}</b></span></button>`).join('')}
+  else{$('bmc').hidden=true;const tb=$('btime');tb.hidden=false;bleft=60;tick();btimer=setInterval(()=>{bleft--;tick();if(bleft<=0)breveal()},1000)}
+}
+function tick(){$('bsec').textContent=bleft;$('bring').style.setProperty('--p',(bleft/60*100)+'%')}
+function breveal(ci){
+  if(brev)return;brev=true;clearInterval(btimer);
+  const x=SID[bcur.s],ms=performance.now()-bt0;$('bmc').hidden=true;$('btime').hidden=true;
+  let head='';
+  if(brun.mode==='pick'){const pk=ci==null?null:bcur.ch[ci],ok=pk===bcur.s;if(ok)brun.ok++;brun.log.push({p:bcur,ok,pick:pk});
+    const st=S.bst.pick[bcur.s]||(S.bst.pick[bcur.s]={n:0,c:0});st.n++;if(ok)st.c++;save();
+    head=`<div class="verd ${ok?'ok':'bad'}">${ok?'✓ Right structure':pk?'✗ Not the best fit':'Skipped'}<small>${sec(ms)}</small></div>${ok||!pk?'':`<p class="ansl">You picked <b>${SID[pk].name}</b>. It fits ${SID[pk].when.charAt(0).toLowerCase()+SID[pk].when.slice(1)}</p>`}`}
+  else head=`<div class="verd">Time ${bleft>0?'(revealed early)':'is up'}<small>${sec(ms)}</small></div>`;
+  const r=$('brev');r.hidden=false;
+  r.innerHTML=`${head}<p class="ansl">Best structure: <b>${x.name}</b></p><p>${bcur.why}</p><span class="tag">Model answer</span>${bkHTML(bcur.b)}<p class="chk"><b>Tip:</b> ${x.tip}</p>
+  ${brun.mode==='timed'?`<p class="lab" style="margin-top:16px">How did yours compare?</p><div class="grade"><button data-g="g" class="g">Got it</button><button data-g="p" class="p">Partly</button><button data-g="m" class="m">Missed</button></div>`:`<button class="next" id="bnx">${brun.i>=brun.n?'See results':'Next question'}</button>`}`;
+  r.scrollTop=0;if($('bnx')){$('bnx').onclick=bnext;$('bnx').focus({preventScroll:true})}
+}
+function bgrade(g){
+  if(!brev||brun.mode!=='timed'||brun.log.length>=brun.i)return;
+  const st=S.bst.timed[bcur.s]||(S.bst.timed[bcur.s]={n:0,g:0,p:0});st.n++;if(g==='g')st.g++;if(g==='p')st.p++;save();
+  if(g==='g')brun.ok++;brun.log.push({p:bcur,ok:g==='g',grade:g});bnext();
+}
+function bdone(){
+  clearInterval(btimer);const L=brun.log;if(!L.length)return bhome();
+  $('bscore').textContent=`${brun.ok} / ${L.length}`;
+  $('bsum').textContent=brun.mode==='pick'?`${Math.round(100*brun.ok/L.length)}% right structure`:`Got it on ${brun.ok}, partly on ${L.filter(x=>x.grade==='p').length}, missed ${L.filter(x=>x.grade==='m').length}`;
+  const m=L.filter(x=>!x.ok);
+  $('bmiss').innerHTML=m.length?m.map(x=>`<details><summary>${x.p.q} <span>→ ${SID[x.p.s].name}</span></summary>${bkHTML(x.p.b)}<p>${x.p.why}</p></details>`).join(''):'<p>Nothing to review. Clean set.</p>';
+  show('bdone');
+}
+const goSect=x=>x==='bs'?bhome():(S.sect='math',save(),home());
+$('sect1').onclick=$('sect2').onclick=e=>{const b=e.target.closest('button');if(b)goSect(b.dataset.x)};
+$('blibb').onclick=blib;$('bpick').onclick=()=>bstart('pick');$('btimed').onclick=()=>bstart('timed');
+$('blback').onclick=bhome;$('bquit').onclick=()=>{clearInterval(btimer);brun&&brun.log.length?bdone():bhome()};
+$('bskip').onclick=()=>brev?(brun.mode==='timed'?bgrade('m'):bnext()):breveal();
+$('bmc').onclick=e=>{const b=e.target.closest('button');if(b)breveal(+b.dataset.i)};
+$('brev').onclick=e=>{const b=e.target.closest('[data-g]');if(b)bgrade(b.dataset.g)};
+$('bnow').onclick=()=>breveal();
+$('bhome2').onclick=bhome;$('bagain').onclick=()=>bstart(brun.mode);
+$('breset').onclick=e=>{if(e.target.dataset.arm){S.bst={pick:{},timed:{}};save();delete e.target.dataset.arm;bhome()}else{e.target.dataset.arm=1;e.target.textContent='Tap again to erase'}};
+document.addEventListener('keydown',e=>{if($('bdrill').hidden)return;const k=e.key;
+  if(!brev&&brun.mode==='pick'&&/^[1-4]$/.test(k))breveal(+k-1);
+  else if(!brev&&brun.mode==='timed'&&(k==='Enter'||k===' ')){e.preventDefault();breveal()}
+  else if(brev&&brun.mode==='pick'&&k==='Enter'){e.preventDefault();bnext()}
+  else if(brev&&brun.mode==='timed'&&/^[123]$/.test(k))bgrade('gpm'[+k-1]);
+  else if(k==='Escape')$('bquit').click()});
+S.sect==='bs'?bhome():home();
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
